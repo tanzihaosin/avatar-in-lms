@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="4" data-variant="classic">
+  <g class="avatar-growth" transform="translate(180 278) scale(0.94) translate(-180 -278)">
+    <g transform="translate(0 1)">
+      <g data-layer="neck" transform="translate(123 120) scale(1.14)">
+        <g>
+          <defs>
+            <linearGradient id="bow-4-1-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#8baaff"/>
+              <stop offset=".55" stop-color="#486beb"/>
+              <stop offset="1" stop-color="#303eae"/>
+            </linearGradient>
+            <linearGradient id="bow-4-1-mint" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#85dfcf"/>
+              <stop offset=".45" stop-color="#39a99c"/>
+              <stop offset="1" stop-color="#217a76"/>
+            </linearGradient>
+            <linearGradient id="bow-4-1-purple" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#8d85bd"/>
+              <stop offset=".5" stop-color="#534b83"/>
+              <stop offset="1" stop-color="#2e284f"/>
+            </linearGradient>
+            <linearGradient id="bow-4-1-gold" x2=".3" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#fff1a0"/>
+              <stop offset=".43" stop-color="#ffd169"/>
+              <stop offset="1" stop-color="#dd8a37"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M43 46 19 36q-8-3-8 7v15q0 10 8 7l24-10m14-9 24-10q8-3 8 7v15q0 10-8 7L57 55" fill="#d86879" stroke="#993f55" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="m24 46 18 4m16 1 18-5" stroke="#ffafba" stroke-width="2" stroke-linecap="round"/>
+            <rect x="42" y="42" width="16" height="17" rx="5" fill="#f58e9a" stroke="#993f55" stroke-width="2.5"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

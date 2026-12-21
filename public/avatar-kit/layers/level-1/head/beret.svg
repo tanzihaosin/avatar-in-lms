@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="1" data-variant="classic">
+  <g class="avatar-growth" transform="translate(180 278) scale(0.84) translate(-180 -278)">
+    <g data-layer="headwear" transform="translate(0 25) translate(107 -3) scale(1.45 1.04)">
+      <g>
+        <defs>
+          <linearGradient id="beret-1-1-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#8baaff"/>
+            <stop offset=".55" stop-color="#486beb"/>
+            <stop offset="1" stop-color="#303eae"/>
+          </linearGradient>
+          <linearGradient id="beret-1-1-mint" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#85dfcf"/>
+            <stop offset=".45" stop-color="#39a99c"/>
+            <stop offset="1" stop-color="#217a76"/>
+          </linearGradient>
+          <linearGradient id="beret-1-1-purple" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#8d85bd"/>
+            <stop offset=".5" stop-color="#534b83"/>
+            <stop offset="1" stop-color="#2e284f"/>
+          </linearGradient>
+          <linearGradient id="beret-1-1-gold" x2=".3" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#fff1a0"/>
+            <stop offset=".43" stop-color="#ffd169"/>
+            <stop offset="1" stop-color="#dd8a37"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <path d="M10 58C8 44 23 30 50 27C74 25 93 37 94 48C95 61 74 72 48 72C29 72 13 67 10 58Z" fill="#a73d64" stroke="#76304c" stroke-width="2"/>
+          <path d="M16 53C22 39 46 32 66 34C78 36 87 40 89 45C75 58 33 63 16 53Z" fill="#e489a5"/>
+          <path d="M52 32l5-11m-26 45c14 2 34 0 50-5" fill="none" stroke="#7e2c4e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

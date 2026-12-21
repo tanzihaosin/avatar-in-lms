@@ -1,0 +1,41 @@
+# SVG-набор птенца
+
+У каждого из четырёх вариантов пять отдельных файлов. Все аватары и слои используют `viewBox="0 0 360 320"`. Фон аватаров, одежды и рамок прозрачный. Файлы из папки `background` заполняют холст. Графика состоит из векторных форм и градиентов.
+
+## Аватары по уровням
+
+| Вариант | 1. Начальный | 2. Растущий | 3. Развивающийся | 4. Продвинутый | 5. Максимальный |
+| --- | --- | --- | --- | --- | --- |
+| Классический | [level-1.svg](avatars/classic/level-1.svg) | [level-2.svg](avatars/classic/level-2.svg) | [level-3.svg](avatars/classic/level-3.svg) | [level-4.svg](avatars/classic/level-4.svg) | [level-5.svg](avatars/classic/level-5.svg) |
+| Персик | [level-1.svg](avatars/peach/level-1.svg) | [level-2.svg](avatars/peach/level-2.svg) | [level-3.svg](avatars/peach/level-3.svg) | [level-4.svg](avatars/peach/level-4.svg) | [level-5.svg](avatars/peach/level-5.svg) |
+| Ириска | [level-1.svg](avatars/toffee/level-1.svg) | [level-2.svg](avatars/toffee/level-2.svg) | [level-3.svg](avatars/toffee/level-3.svg) | [level-4.svg](avatars/toffee/level-4.svg) | [level-5.svg](avatars/toffee/level-5.svg) |
+| Искра | [level-1.svg](avatars/spark/level-1.svg) | [level-2.svg](avatars/spark/level-2.svg) | [level-3.svg](avatars/spark/level-3.svg) | [level-4.svg](avatars/spark/level-4.svg) | [level-5.svg](avatars/spark/level-5.svg) |
+
+У аватаров есть отдельные SVG-группы для тела и оперения, крыльев, лап, лица, глаз, очков, клюва, хохолка и отметин. Они обозначены атрибутом `data-layer`.
+
+## Файлы одежды и аксессуаров
+
+В каждой папке `layers/level-1/` … `layers/level-5/` лежит один и тот же набор из 30 файлов. Положение и масштаб каждого элемента уже рассчитаны для его уровня. Все четыре варианта птенца используют общие точки крепления. Например, [соломенная панама для уровня 3](layers/level-3/head/sun-hat.svg) подходит любому птенцу третьего уровня.
+
+| Папка слота | Файлы в каждой папке уровня |
+| --- | --- |
+| `background` | `space.svg`, `forest.svg`, `night-sky.svg` |
+| `back` | `cape.svg` |
+| `face` | `glasses.svg`, `monocle.svg`, `vr.svg`, `visor.svg` |
+| `neck` | `scarf.svg`, `bow.svg`, `bandana.svg`, `sailor-collar.svg` |
+| `chest` | `ribbon.svg`, `star-pin.svg`, `leaf-pin.svg`, `wood-medal.svg`, `bronze-medal.svg`, `silver-medal.svg`, `gold-medal.svg`, `attendance-pin.svg`, `code-pin.svg` |
+| `head` | `baseball-cap.svg`, `beret.svg`, `classic-crown.svg`, `sun-hat.svg`, `cap.svg` |
+| `frame` | `metal-frame.svg`, `neon-frame.svg`, `gold-frame.svg`, `crystal-frame.svg` |
+
+## Порядок наложения снизу вверх
+
+1. Фон (`background`).
+2. Плащ (`back`).
+3. Аватар нужного варианта и уровня (`avatars`).
+4. Предмет для лица (`face`). Для замены встроенных круглых очков скройте группу `data-layer="glasses"` в SVG аватара.
+5. Шарф, воротник или другой предмет на шею (`neck`).
+6. Украшение на груди (`chest`).
+7. Головной убор (`head`).
+8. Рамка (`frame`).
+
+Совмещайте файлы по углам общего холста. В приложении фон анимируется стилями сцены. SVG-файлы фонов содержат статичную векторную графику.

@@ -13,7 +13,7 @@ defineProps({ name: String, size: { type: Number, default: 20 } })
     <path v-else-if="name === 'hat'" d="M3 15v-2a8 8 0 0 1 16 0v2m-16 0h16l3 3H4a1 1 0 0 1-1-1zM11 5v10"/>
     <g v-else-if="name === 'glasses'"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 12q1.5-2 3 0M2.5 12l1-5m18 5-1-5"/></g>
     <path v-else-if="name === 'bow'" d="m10 10-7-4v12l7-4m4-4 7-4v12l-7-4zm-4 0h4v4h-4z"/>
-    <g v-else-if="name === 'headphones'"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13" width="5" height="7" rx="2"/><rect x="16" y="13" width="5" height="7" rx="2"/></g>
+    <path v-else-if="name === 'cape'" d="M8 4q4 3 8 0 1 8 5 14-3 0-5 2l-4-2-4 2q-2-2-5-2 4-6 5-14z"/>
     <g v-else-if="name === 'landscape'"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 6-6 5 5 3-3 4 4M15 8h.01"/></g>
     <g v-else-if="name === 'frame'"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1"/></g>
     <g v-else-if="name === 'medal'"><circle cx="12" cy="15" r="5"/><path d="m9 11-3-7h4l2 5 2-5h4l-3 7m-4 4 1 1 2-2"/></g>
