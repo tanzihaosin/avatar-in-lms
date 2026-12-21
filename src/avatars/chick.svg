@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-labelledby="chick-title">
+  <title id="chick-title">????????</title>
+  <defs>
+    <radialGradient id="paint-chick-coat" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#fff2bc"/><stop offset="0.56" stop-color="#ffc965"/><stop offset="1" stop-color="#da8e36"/></radialGradient>
+    <radialGradient id="paint-chick-belly" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#fff0b2"/><stop offset="0.56" stop-color="#ffd170"/><stop offset="1" stop-color="#e5a246"/></radialGradient>
+    <radialGradient id="paint-chick-mask" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#fff8cf"/><stop offset="0.56" stop-color="#ffe196"/><stop offset="1" stop-color="#edab55"/></radialGradient>
+    <radialGradient id="paint-chick-wing" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#fff2ac"/><stop offset="0.56" stop-color="#ffca67"/><stop offset="1" stop-color="#d89242"/></radialGradient>
+    <radialGradient id="paint-chick-iris" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#a4e2f6"/><stop offset="0.56" stop-color="#578ec6"/><stop offset="1" stop-color="#223461"/></radialGradient>
+    <radialGradient id="paint-chick-beak" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#ffe481"/><stop offset="0.56" stop-color="#ffae42"/><stop offset="1" stop-color="#cf622a"/></radialGradient>
+    <linearGradient id="paint-chick-feet" x1=".25" y1="0" x2=".78" y2="1"><stop offset="0" stop-color="#ffcf80"/><stop offset="0.56" stop-color="#dc813b"/><stop offset="1" stop-color="#9f4a30"/></linearGradient>
+    <linearGradient id="paint-chick-belly-feather" x1=".25" y1="0" x2=".78" y2="1"><stop offset="0" stop-color="#fff0b2"/><stop offset="0.56" stop-color="#ffd170"/><stop offset="1" stop-color="#e5a246"/></linearGradient>
+    <linearGradient id="paint-chick-wing-feather" x1=".25" y1="0" x2=".78" y2="1"><stop offset="0" stop-color="#fff2ac"/><stop offset="0.56" stop-color="#ffca67"/><stop offset="1" stop-color="#d89242"/></linearGradient>
+    <linearGradient id="paint-chick-shoulder" x1=".25" y1="0" x2=".78" y2="1"><stop offset="0" stop-color="#fff2bc"/><stop offset="0.56" stop-color="#ffc965"/><stop offset="1" stop-color="#da8e36"/></linearGradient>
+    <radialGradient id="paint-chick-eye-white" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#ffffff"/><stop offset="0.56" stop-color="#fff9ef"/><stop offset="1" stop-color="#c6a9a3"/></radialGradient>
+    <radialGradient id="paint-chick-shell" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#fffdf5"/><stop offset="0.56" stop-color="#f2dcca"/><stop offset="1" stop-color="#c19a83"/></radialGradient>
+    <radialGradient id="paint-chick-bib" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#b8957b"/><stop offset="0.56" stop-color="#806050"/><stop offset="1" stop-color="#533d3b"/></radialGradient>
+    <radialGradient id="paint-chick-crown-patch" cx=".32" cy=".23" r=".88"><stop offset="0" stop-color="#e6a780"/><stop offset="0.56" stop-color="#aa644a"/><stop offset="1" stop-color="#69453f"/></radialGradient>
+    <radialGradient id="paint-chick-blush"><stop stop-color="#ed9a86" stop-opacity=".67"/><stop offset="1" stop-color="#ed9a86" stop-opacity="0"/></radialGradient>
+    <clipPath id="chick-chest-clip"><path d="M119 178C141 163 160 173 180 174C201 173 221 164 241 178C262 195 263 225 246 245C234 260 210 268 180 268C150 268 126 260 114 245C97 225 98 195 119 178Z" /></clipPath>
+    <clipPath id="chick-wing-clip"><path d="M124 171C105 159 88 171 80 191C72 208 71 231 82 242Q95 252 107 238C120 222 130 189 124 171Z" /></clipPath>
+  </defs>
+  <g id="chick-avatar" data-growth-origin="180 278">
+    <g id="chick-body">
+      <path d="M97 183C108 155 129 144 180 145C231 144 252 155 263 183C285 238 249 272 180 273C111 272 75 238 97 183Z" fill="url(#paint-chick-coat)" stroke="#da8e36" stroke-width="1.5"/>
+      <path d="M119 178C141 163 160 173 180 174C201 173 221 164 241 178C262 195 263 225 246 245C234 260 210 268 180 268C150 268 126 260 114 245C97 225 98 195 119 178Z" fill="url(#paint-chick-belly)"/>
+      <g id="chick-chest-feathers" clip-path="url(#chick-chest-clip)">
+        <g transform="translate(125 238) rotate(-18.333333333333332) scale(0.63)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(150 244) rotate(-10.0) scale(0.63)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(179 248) rotate(-0.3333333333333333) scale(0.63)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(207 245) rotate(9.0) scale(0.63)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(232 238) rotate(17.333333333333332) scale(0.63)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(115 218) rotate(-21.666666666666668) scale(0.72)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(140 222) rotate(-13.333333333333334) scale(0.72)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(166 227) rotate(-4.666666666666667) scale(0.72)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(193 227) rotate(4.333333333333333) scale(0.72)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(220 222) rotate(13.333333333333334) scale(0.72)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(245 218) rotate(21.666666666666668) scale(0.72)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(123 199) rotate(-19.0) scale(0.81)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(146 202) rotate(-11.333333333333334) scale(0.81)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(169 208) rotate(-3.6666666666666665) scale(0.81)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(192 208) rotate(4.0) scale(0.81)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(215 203) rotate(11.666666666666666) scale(0.81)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(238 199) rotate(19.333333333333332) scale(0.81)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(139 184) rotate(-13.666666666666666) scale(0.8)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(160 185) rotate(-6.666666666666667) scale(0.8)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(180 191) rotate(0.0) scale(0.8)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(200 185) rotate(6.666666666666667) scale(0.8)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(221 184) rotate(13.666666666666666) scale(0.8)" opacity=".86">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-belly-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+      </g>
+
+    </g>
+    <g id="chick-wing-left" data-pivot="112 183">
+      <path d="M124 171C105 159 88 171 80 191C72 208 71 231 82 242Q95 252 107 238C120 222 130 189 124 171Z" fill="url(#paint-chick-wing)" stroke="#d89242" stroke-width="1.35"/>
+      <g id="chick-wing-left-feathers" clip-path="url(#chick-wing-clip)">
+        <g transform="translate(83 228) rotate(40) scale(0.82)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(96 232) rotate(35) scale(0.81)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(81 214) rotate(43) scale(0.8)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(95 218) rotate(31) scale(0.86)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(109 221) rotate(26) scale(0.8)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(87 202) rotate(40) scale(0.8)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(102 205) rotate(33) scale(0.83)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(113 206) rotate(26) scale(0.76)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(91 188) rotate(48) scale(0.76)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(105 189) rotate(31) scale(0.82)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(116 189) rotate(22) scale(0.75)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+      </g>
+    </g>
+    <g id="chick-wing-right" transform="translate(360 0) scale(-1 1)" data-pivot="112 183">
+      <path d="M124 171C105 159 88 171 80 191C72 208 71 231 82 242Q95 252 107 238C120 222 130 189 124 171Z" fill="url(#paint-chick-wing)" stroke="#d89242" stroke-width="1.35"/>
+      <g id="chick-wing-right-feathers" clip-path="url(#chick-wing-clip)">
+        <g transform="translate(83 228) rotate(40) scale(0.82)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(96 232) rotate(35) scale(0.81)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(81 214) rotate(43) scale(0.8)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(95 218) rotate(31) scale(0.86)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(109 221) rotate(26) scale(0.8)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing-feather)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(87 202) rotate(40) scale(0.8)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(102 205) rotate(33) scale(0.83)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(113 206) rotate(26) scale(0.76)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-wing)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(91 188) rotate(48) scale(0.76)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(105 189) rotate(31) scale(0.82)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(116 189) rotate(22) scale(0.75)" opacity="1">
+          <path d="M0-12C8-15 14-9 12-1C10 7 3 15 0 17C-4 16-11 7-12-1C-14-9-7-14 0-12Z" fill="url(#paint-chick-shoulder)"/>
+          <path d="M-4-8Q1-11 5-7M0-5Q-2 2 0 9" stroke="#ffffff" stroke-opacity=".26" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+        </g>
+      </g>
+    </g>
+    <g id="chick-head">
+      <path d="M98 129C98 96 124 74 158 69Q150 56 137 54Q158 48 175 62Q171 45 182 36Q194 40 196 60Q209 52 226 60Q212 62 208 70C239 78 262 100 263 132C266 168 239 190 207 195Q178 203 147 194C116 189 98 167 98 129Z" fill="url(#paint-chick-coat)" stroke="#da8e36" stroke-width="1.45"/>
+      <path d="M119 96Q140 82 164 82Q185 81 202 71M162 63Q173 63 180 73" fill="none" stroke="#fff6c9" stroke-opacity=".74" stroke-width="2.3" stroke-linecap="round"/>
+      <g id="chick-face">
+        <path d="M108 126C109 105 129 91 150 91Q170 90 180 103Q190 90 210 91C231 91 251 105 252 126C256 153 235 175 212 175Q191 174 180 161Q169 174 148 175C125 175 104 153 108 126Z" fill="url(#paint-chick-mask)" stroke="#edab55" stroke-width="1.05"/>
+        <path d="M106 153Q124 148 139 159Q128 175 112 167Z" fill="url(#paint-chick-blush)" opacity=".6"/>
+        <path d="M254 153Q236 148 221 159Q232 175 248 167Z" fill="url(#paint-chick-blush)" opacity=".6"/>
+      </g>
+    </g>
+    <g id="chick-eyes">
+      <g id="chick-eye-left" transform="translate(149 132) rotate(-4)">
+        <ellipse cy="1" rx="27" ry="30" fill="#503c47" opacity=".14"/>
+        <path d="M-20-12C-17-27 2-33 15-19Q20-15 23-8" stroke="#da8e36" stroke-width="3" fill="none" stroke-opacity=".78" stroke-linecap="round"/>
+        <ellipse rx="24.7" ry="25.6" fill="url(#paint-chick-eye-white)" stroke="#6e5653" stroke-width="1.25"/>
+        <circle cy="1" r="19.7" fill="#31283b"/>
+        <g transform="translate(0 1)"><circle r="18.5" fill="url(#paint-chick-iris)"/><path d="M0-16V-19" transform="rotate(105)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(117)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(129)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(141)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(153)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(165)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(177)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(189)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(201)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(213)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(225)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(237)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(249)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/></g>
+        <circle cy="-.5" r="13.1" fill="#231f30"/>
+        <circle cx="-6.8" cy="-8.8" r="5.6" fill="#fffdfa"/>
+        <circle cx="7.8" cy="9.4" r="2.4" fill="#eef7ff" opacity=".88"/>
+      </g>
+      <g id="chick-eye-right" transform="translate(211 132) rotate(4)">
+        <ellipse cy="1" rx="27" ry="30" fill="#503c47" opacity=".14"/>
+        <path d="M-20-12C-17-27 2-33 15-19Q20-15 23-8" stroke="#da8e36" stroke-width="3" fill="none" stroke-opacity=".78" stroke-linecap="round"/>
+        <ellipse rx="24.7" ry="25.6" fill="url(#paint-chick-eye-white)" stroke="#6e5653" stroke-width="1.25"/>
+        <circle cy="1" r="19.7" fill="#31283b"/>
+        <g transform="translate(0 1)"><circle r="18.5" fill="url(#paint-chick-iris)"/><path d="M0-16V-19" transform="rotate(105)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(117)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(129)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(141)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(153)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(165)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(177)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(189)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(201)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(213)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(225)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(237)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
+        <path d="M0-16V-19" transform="rotate(249)" stroke="#d1eff1" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/></g>
+        <circle cy="-.5" r="13.1" fill="#231f30"/>
+        <circle cx="-6.8" cy="-8.8" r="5.6" fill="#fffdfa"/>
+        <circle cx="7.8" cy="9.4" r="2.4" fill="#eef7ff" opacity=".88"/>
+      </g>
+    </g>
+    <g id="chick-beak">
+      <path d="M165 150Q180 142 195 150Q193 166 180 169Q167 165 165 150Z" fill="#8f462d" stroke="#cf622a" stroke-width="1.1"/>
+      <path d="M174 161Q181 155 188 160Q185 165 180 165Z" fill="#f5a476"/>
+      <path d="M164 150Q173 140 180 141Q187 140 196 150Q188 156 180 155Q172 156 164 150Z" fill="url(#paint-chick-beak)" stroke="#cf622a" stroke-width="1"/>
+      <path d="M173 148Q179 144 185 146" stroke="#ffefd4" stroke-width="1.7" stroke-opacity=".85" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="chick-eggshell">
+      <path d="M104 221L125 233L140 222L158 239L181 226L198 238L220 222L234 232L255 220C253 253 232 272 205 275Q181 280 153 274C126 271 108 253 104 221Z" fill="url(#paint-chick-shell)" stroke="#b49381" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M108 225L125 237L140 226L158 243L181 230L198 242L220 226L234 236L251 225" fill="none" stroke="#fff9e9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M134 257L144 251L145 243M210 265L219 255L227 254L231 248" fill="none" stroke="#b99380" stroke-width="1.2" stroke-opacity=".62" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M118 242Q129 259 151 263" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-opacity=".66" stroke-linecap="round"/>
+    </g>
+    <g id="chick-feet">
+      <g id="chick-foot-left" transform="translate(139 266) rotate(-7)">
+        <path d="M-21 1Q-20-9-12-9Q-6-9-5-6Q-2-12 4-10Q11-10 12-5Q18-8 22-2Q26 5 20 10Q13 14 8 9Q1 15-5 10Q-13 14-19 8Q-22 5-21 1Z" fill="url(#paint-chick-feet)" stroke="#9f4a30" stroke-width="1.25"/>
+        <path d="M-13-5Q-16-2-15 2M-2-6Q-5-2-4 3M10-4Q8-1 9 3" fill="none" stroke="#ffcf80" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g id="chick-foot-right" transform="translate(221 266) rotate(7)">
+        <path d="M-21 1Q-20-9-12-9Q-6-9-5-6Q-2-12 4-10Q11-10 12-5Q18-8 22-2Q26 5 20 10Q13 14 8 9Q1 15-5 10Q-13 14-19 8Q-22 5-21 1Z" fill="url(#paint-chick-feet)" stroke="#9f4a30" stroke-width="1.25"/>
+        <path d="M-13-5Q-16-2-15 2M-2-6Q-5-2-4 3M10-4Q8-1 9 3" fill="none" stroke="#ffcf80" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>
