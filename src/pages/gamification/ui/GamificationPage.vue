@@ -21,6 +21,7 @@ let interactionCount = 0
 const dialog = ref(null)
 const modal = ref(null)
 const profileName = 'Алекс Соколов'
+const profileAvatarVariants = ['classic', 'peach']
 const notice = ref('')
 const { start: startNoticeTimer, stop: stopNoticeTimer } = useTimeoutFn(() => { notice.value = '' }, 4200, { immediate: false })
 
@@ -104,7 +105,15 @@ async function showFitting() {
 }
 
 function showAvatarSettings() {
-  showModal({ kind: 'settings', title: 'Настройки аватара' })
+  showModal({ kind: 'avatar-picker', title: 'Какой ты?' })
+}
+
+function selectProfileAvatar(variant) {
+  update(next => {
+    next.variant = variant
+    next.portrait = 'character'
+  })
+  closeModal()
 }
 
 async function showModal(content) {
@@ -150,7 +159,7 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
               <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
               <span v-else>АС</span>
             </div>
-            <button class="portrait-edit" type="button" aria-label="Настройки аватара" @click="showAvatarSettings"><Icon name="pen" :size="19"/></button>
+            <button class="portrait-edit" type="button" aria-label="Выбрать аватар" @click="showAvatarSettings"><Icon name="pen" :size="19"/></button>
           </div>
           <strong>{{ profileName }}</strong>
           <p>Ученик</p>
@@ -179,11 +188,25 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
       </div>
     </main>
 
-    <dialog ref="dialog" class="modal" aria-labelledby="dialog-title" @close="!dialog.open && (modal = null)" @click.self="closeModal">
+    <dialog ref="dialog" class="modal" :class="{ 'avatar-picker-modal': modal?.kind === 'avatar-picker' }" aria-labelledby="dialog-title" @close="!dialog.open && (modal = null)" @click.self="closeModal">
       <div v-if="modal" class="modal-content">
         <div class="modal-top"><h2 id="dialog-title">{{ modal.title }}</h2><button type="button" class="icon-button" aria-label="Закрыть окно" autofocus @click="closeModal"><Icon name="close"/></button></div>
 
-        <template v-if="modal.kind === 'history'">
+        <template v-if="modal.kind === 'avatar-picker'">
+          <p class="avatar-picker-description">Выберите аватар для вашего профиля.</p>
+          <div class="avatar-picker-grid" aria-label="Варианты аватара">
+            <button v-for="variant in profileAvatarVariants" :key="variant" class="avatar-picker-option" type="button" :aria-label="`Выбрать аватар: ${chickVariants[variant].name}`" :aria-pressed="state.portrait === 'character' && state.variant === variant" @click="selectProfileAvatar(variant)">
+              <span class="avatar-picker-portrait" :style="{ backgroundColor: chickVariants[variant].backdrop }">
+                <Avatar :level="form" :outfit="outfit" :variant="variant" thumbnail/>
+              </span>
+              <span class="avatar-picker-name">{{ chickVariants[variant].name }}</span>
+              <span v-if="state.portrait === 'character' && state.variant === variant" class="avatar-picker-selected"><Icon name="check" :size="15"/> Выбран</span>
+            </button>
+          </div>
+          <button class="text-button avatar-picker-settings" type="button" @click="modal = { kind: 'settings', title: 'Настройки аватара' }">Настройки аватара</button>
+        </template>
+
+        <template v-else-if="modal.kind === 'history'">
           <p class="history-balance"><Icon name="coin" :size="23"/><strong>{{ coins(state.balance) }}</strong> на балансе</p>
           <p v-if="!state.history.length">Здесь появятся покупки и возвраты.</p>
           <ol v-else class="history-list">
@@ -207,3 +230,29 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
     <div class="toast-region" role="status" aria-live="polite"><Transition name="toast"><span v-if="notice" class="toast"><Icon name="check" :size="19"/> {{ notice }}</span></Transition></div>
   </div>
 </template>
+
+<style scoped>
+.avatar-picker-modal { width: min(720px, calc(100% - 24px)); }
+.avatar-picker-modal .modal-content { padding: 24px 28px; }
+.avatar-picker-modal .modal-top { position: relative; justify-content: center; margin-bottom: 8px; }
+.avatar-picker-modal .modal-top .icon-button { position: absolute; right: 0; top: 0; }
+.avatar-picker-description { text-align: center; }
+.avatar-picker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 500px; margin: 24px auto 12px; }
+.avatar-picker-option { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 8px; border: 0; border-radius: 18px; background: transparent; }
+.avatar-picker-option:hover { background: #f8f5ff; }
+.avatar-picker-portrait { display: grid; place-items: center; width: 100%; max-width: 210px; aspect-ratio: 1; overflow: hidden; border: 3px solid transparent; border-radius: 50%; transition: border-color .2s, transform .2s; }
+.avatar-picker-option:hover .avatar-picker-portrait { transform: translateY(-3px); }
+.avatar-picker-option[aria-pressed='true'] .avatar-picker-portrait { border-color: var(--accent); }
+.avatar-picker-portrait :deep(.avatar-svg) { width: 90%; }
+.avatar-picker-name { font-size: 14px; font-weight: 800; }
+.avatar-picker-selected { display: flex; align-items: center; gap: 3px; color: var(--accent); font-size: 12px; font-weight: 800; }
+.avatar-picker-settings { display: flex; margin: 16px auto 0; }
+@media (max-width: 520px) {
+  .avatar-picker-modal .modal-content { padding: 20px 14px; }
+  .avatar-picker-grid { gap: 8px; margin-top: 18px; }
+  .avatar-picker-option { padding: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-picker-portrait { transition: none; }
+}
+</style>
