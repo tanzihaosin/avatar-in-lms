@@ -31,17 +31,9 @@ const outfit = computed(() => state.value.outfit)
 const form = computed(() => state.value.baseForm ? 1 : level.value)
 const stageLevel = computed(() => demoLevel.value ?? form.value)
 const stage = computed(() => levels[stageLevel.value - 1])
-const currentLevel = computed(() => levels[level.value - 1])
-const nextLevel = computed(() => levels[level.value])
 const displayOutfit = computed(() => preview.value
   ? { ...outfit.value, [preview.value.slot]: preview.value.id }
   : outfit.value)
-const levelProgress = computed(() => {
-  if (!nextLevel.value) return 100
-  const current = currentLevel.value.xp
-  return (state.value.xp - current) / (nextLevel.value.xp - current) * 100
-})
-const xpRemaining = computed(() => nextLevel.value ? nextLevel.value.xp - state.value.xp : 0)
 const merchandise = computed(() => items.filter(item => {
   if (item.slot !== selectedSlot.value) return false
   return wardrobe.value === 'owned' ? owns(item.id) : item.price != null
@@ -139,7 +131,7 @@ function toggleWear(item) {
 }
 
 
-const context = { state, outfit, form, profileName, stageLevel, character, displayOutfit, fittingVersions, demoLevel, avatarInteraction, isPreviewing, greetAvatar, level, nextLevel, money, levelProgress, xpRemaining, selectDemoLevel, levels, stage, chickVariants, selectChickVariant, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, shortage, coins, toggleWear, buy, showFitting }
+const context = { state, outfit, form, profileName, stageLevel, character, displayOutfit, fittingVersions, demoLevel, avatarInteraction, isPreviewing, greetAvatar, selectDemoLevel, levels, stage, chickVariants, selectChickVariant, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, shortage, money, coins, toggleWear, buy, showFitting }
 </script>
 
 <template>

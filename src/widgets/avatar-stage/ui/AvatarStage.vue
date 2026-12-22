@@ -2,7 +2,7 @@
 import { Avatar, SceneDecor, characters } from '../../../entities/avatar'
 import { Icon } from '../../../shared/ui/icon'
 const { context } = defineProps({ context: { type: Object, required: true } })
-const { state, stageLevel, character, displayOutfit, fittingVersions, demoLevel, avatarInteraction, isPreviewing, greetAvatar, level, nextLevel, money, levelProgress, xpRemaining, selectDemoLevel, levels, stage, chickVariants, selectChickVariant } = context
+const { state, stageLevel, character, displayOutfit, fittingVersions, demoLevel, avatarInteraction, isPreviewing, greetAvatar, selectDemoLevel, levels, stage, chickVariants, selectChickVariant } = context
 </script>
 
 <template>
@@ -23,22 +23,13 @@ const { state, stageLevel, character, displayOutfit, fittingVersions, demoLevel,
                   </button>
                 </div>
 
-                <div class="progress-area">
-                  <div class="progress-heading"><div><span class="progress-level">Учебный прогресс</span><strong>Уровень {{ level }}</strong></div><span>{{ money(state.xp) }}<template v-if="nextLevel"> / {{ nextLevel.xp }}</template> XP</span></div>
-                  <div class="progress-track" role="progressbar" aria-label="Прогресс до следующего уровня" :aria-valuenow="Math.round(levelProgress)" aria-valuemin="0" aria-valuemax="100">
-                    <span :style="{ width: levelProgress + '%' }"></span>
-                  </div>
-                  <div class="progress-footer"><p>{{ nextLevel ? `До следующего уровня ещё ${xpRemaining} XP` : 'Максимальный уровень' }}</p></div>
-                  <p class="progress-hint">С ростом учебного опыта меняется облик вашего персонажа.</p>
-                </div>
-
                 <details class="growth-demo" @toggle="!$event.target.open && demoLevel !== null && selectDemoLevel(null)">
                   <summary>Посмотреть стадии роста</summary>
                   <div class="growth-heading">
                     <h2>Демонстрация роста</h2>
                     <button v-if="demoLevel !== null" class="text-button" type="button" @click="selectDemoLevel(null)">К моему облику</button>
                   </div>
-                  <p class="growth-hint">Выберите уровень для просмотра. Ваш прогресс при этом не изменится.</p>
+                  <p class="growth-hint">Стадия роста зависит от допуска к учебным модулям. Выберите уровень для просмотра — ваш сохранённый облик при этом не изменится.</p>
                   <div class="growth-levels" role="group" aria-label="Уровень для демонстрации">
                     <button v-for="(entry, index) in levels" :key="entry.xp" type="button" :aria-label="`Уровень ${index + 1}: ${entry.name}`" :aria-pressed="stageLevel === index + 1" @click="selectDemoLevel(index + 1)">{{ index + 1 }}</button>
                   </div>

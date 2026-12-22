@@ -2,7 +2,7 @@
   --stage-ink: #945233;
   position: relative;
   min-height: 335px;
-  flex: 1;
+  flex: none;
   overflow: hidden;
   isolation: isolate;
   background: radial-gradient(ellipse at 50% 20%, #fffaf2 0%, #fff0de 58%, #f8dccb 100%);
@@ -135,7 +135,7 @@
 .growth-demo { padding: 0 20px; border-bottom: 1px solid var(--line); }
 .growth-demo summary { padding: 14px 0; color: var(--accent-dark); font-size: 13px; font-weight: 800; cursor: pointer; }
 .growth-demo[open] { padding-bottom: 15px; }
-.growth-hint, .progress-hint { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.growth-hint { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .variant-section { padding: 0 20px 16px; }
 .growth-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .growth-heading h2 { font-size: 15px; font-weight: 800; line-height: 1.25; }
@@ -154,13 +154,4 @@
 .chick-variant-grid button[aria-pressed='true'] { border-color: var(--accent); background: #f3eeff; color: var(--accent-dark); }
 .chick-variant-art { width: min(100%, 64px); aspect-ratio: 1; border-radius: 50%; display: grid; align-items: center; }
 .chick-variant-art .avatar-svg { width: 100%; }
-.progress-area { padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.progress-heading, .progress-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.progress-heading > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; }
-.progress-heading strong { font-size: 13px; font-weight: 800; }
-.progress-heading > span { font-size: 12px; color: var(--accent); font-weight: 800; white-space: nowrap; }
-.progress-level { color: var(--muted); font-size: 12px; font-weight: 750; }
-.progress-track { height: 8px; border-radius: 99px; background: #efecfa; margin: 11px 0 9px; overflow: hidden; }
-.progress-track span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg,#a983f7,#6a52e8); transition: width .35s ease; }
-.progress-footer p { color: var(--muted); font-size: 11px; font-weight: 700; }
 
