@@ -27,8 +27,6 @@ const profileTabs = [
   { id: 'gamification', label: 'Геймификация' },
 ]
 const profileName = 'Алекс Соколов'
-const activeTab = ref('gamification')
-const page = ref('profile')
 const notice = ref('')
 let noticeTimeout
 
@@ -95,13 +93,7 @@ function selectChickVariant(variant) {
   reacting.value = true
 }
 
-function openProfile(tab = activeTab.value) {
-  page.value = 'profile'
-  activeTab.value = tab
-}
-
 async function scrollToGameSection(section) {
-  openProfile('gamification')
   await nextTick()
   document.getElementById(section)?.scrollIntoView({ block: 'start' })
 }
@@ -145,34 +137,45 @@ function toggleWear(item) {
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-inner">
-        <button class="brand" type="button" @click="openProfile('gamification')">
-          <span class="brand-emblem"><Icon name="book" :size="21"/></span>Учебный кабинет
-        </button>
-        <nav class="header-nav" aria-label="Учебный кабинет">
-          <button type="button" @click="scrollToGameSection('wardrobe')">Гардероб</button>
-          <button type="button" :aria-current="page === 'events' ? 'page' : undefined" @click="page = 'events'">Мероприятия</button>
+        <a class="brand" href="https://edu.mipt.ru/member/" aria-label="На главную страницу личного кабинета">
+          <img class="brand-desktop" src="https://edu.mipt.ru/member/vhod/_ipx/_/logo/mipt.svg" alt="МФТИ — Московский физико-технический институт">
+          <img class="brand-mobile" src="https://edu.mipt.ru/member/nuxt/_ipx/_/icons/crito_cub.png" alt="ЦРИТО">
+        </a>
+        <nav class="header-nav" aria-label="Основная навигация">
+          <a href="https://edu.mipt.ru/member/profile/meroprijatija/active/">Моё обучение</a>
+          <a href="https://edu.mipt.ru/member/">Мероприятия</a>
         </nav>
-        <button class="header-profile" type="button" aria-label="Открыть профиль" @click="openProfile()">
-          <span class="profile-image" aria-hidden="true">
-            <SceneDecor v-if="state.portrait === 'character'" :outfit="outfit"/>
-            <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
-            <span v-else>АС</span>
-          </span>
-          <strong>{{ profileName }}</strong>
-        </button>
+        <details class="account-menu">
+          <summary class="header-profile" aria-label="Меню профиля пользователя">
+            <span class="profile-image" aria-hidden="true">
+              <SceneDecor v-if="state.portrait === 'character'" :outfit="outfit"/>
+              <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
+              <span v-else>АС</span>
+            </span>
+            <span>{{ profileName }}</span>
+          </summary>
+          <div class="account-dropdown">
+            <a href="https://edu.mipt.ru/member/profile/">Профиль</a>
+            <a href="https://edu.mipt.ru/member/profile/qr-code/">QR-код</a>
+            <a href="https://edu.mipt.ru/member/vihod/">Выход</a>
+          </div>
+        </details>
+        <details class="mobile-navigation">
+          <summary aria-label="Открыть мобильное меню навигации"><span aria-hidden="true">☰</span></summary>
+          <nav aria-label="Мобильная навигация">
+            <a href="https://edu.mipt.ru/member/profile/meroprijatija/active/">Моё обучение</a>
+            <a href="https://edu.mipt.ru/member/">Мероприятия</a>
+          </nav>
+        </details>
       </div>
     </header>
 
     <main class="content">
       <nav class="breadcrumbs" aria-label="Путь к странице">
-        <button type="button" @click="openProfile('gamification')">Главная</button><span aria-hidden="true">/</span>
-        <strong aria-current="page">{{ page === 'profile' ? 'Профиль' : 'Мероприятия' }}</strong>
+        <a href="https://edu.mipt.ru/member/">Главная</a><span aria-hidden="true">/</span>
+        <strong aria-current="page">Профиль</strong>
       </nav>
-      <section v-if="page === 'events'" class="profile-placeholder">
-        <h1>Мероприятия</h1>
-        <p>Запланированных мероприятий пока нет.</p>
-      </section>
-      <div v-else class="profile-layout">
+      <div class="profile-layout">
         <aside class="profile-summary" aria-label="Профиль ученика">
           <div class="profile-portrait">
             <div class="profile-image" aria-hidden="true">
