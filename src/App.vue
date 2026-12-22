@@ -18,18 +18,17 @@ const reacting = ref(false)
 const dialog = ref(null)
 const modal = ref(null)
 const profileTabs = [
-  { id: 'details', label: 'Мои данные' },
-  { id: 'achievements', label: 'Достижения', empty: 'Учебные достижения пока не добавлены.' },
-  { id: 'certificates', label: 'Сертификаты', empty: 'Выданных сертификатов пока нет.' },
-  { id: 'qr', label: 'QR-код', empty: 'QR-код доступен в подключённом профиле LMS.' },
-  { id: 'services', label: 'Сервисы', empty: 'Подключённых сервисов пока нет.' },
-  { id: 'security', label: 'Безопасность', empty: 'Настройки безопасности доступны в подключённом профиле LMS.' },
+  { id: 'details', label: 'Мои данные', href: 'https://edu.mipt.ru/member/profile/' },
+  { id: 'achievements', label: 'Достижения', href: 'https://edu.mipt.ru/member/profile/achievements/' },
+  { id: 'certificates', label: 'Сертификаты', href: 'https://edu.mipt.ru/member/profile/certificates/' },
+  { id: 'qr', label: 'QR-код', href: 'https://edu.mipt.ru/member/profile/qr-code/' },
+  { id: 'services', label: 'Сервисы', href: 'https://edu.mipt.ru/member/profile/services/' },
+  { id: 'security', label: 'Безопасность', href: 'https://edu.mipt.ru/member/profile/bezopasnost/' },
   { id: 'gamification', label: 'Геймификация' },
 ]
 const profileName = 'Алекс Соколов'
 const activeTab = ref('gamification')
 const page = ref('profile')
-const currentTab = computed(() => profileTabs.find(tab => tab.id === activeTab.value))
 const notice = ref('')
 let noticeTimeout
 
@@ -189,18 +188,12 @@ function toggleWear(item) {
 
         <div class="profile-body">
           <nav class="profile-tabs" aria-label="Разделы профиля">
-            <button v-for="tab in profileTabs" :key="tab.id" type="button" :aria-current="activeTab === tab.id ? 'page' : undefined" @click="openProfile(tab.id)">{{ tab.label }}</button>
+            <template v-for="tab in profileTabs" :key="tab.id">
+              <a v-if="tab.href" :href="tab.href">{{ tab.label }}</a>
+              <span v-else aria-current="page">{{ tab.label }}</span>
+            </template>
           </nav>
-          <section v-if="activeTab !== 'gamification'" class="profile-placeholder">
-            <h1>{{ currentTab.label }}</h1>
-            <dl v-if="activeTab === 'details'" class="profile-details">
-              <div><dt>Имя</dt><dd>Алекс</dd></div>
-              <div><dt>Фамилия</dt><dd>Соколов</dd></div>
-            </dl>
-            <p v-else>{{ currentTab.empty }}</p>
-          </section>
-
-          <div v-else class="gamification" aria-labelledby="gamification-title">
+          <div class="gamification" aria-labelledby="gamification-title">
             <div class="intro">
               <div>
                 <h1 id="gamification-title">Геймификация</h1>

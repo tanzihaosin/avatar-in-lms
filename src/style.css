@@ -68,9 +68,9 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .profile-summary p { margin-top: 2px; color: var(--muted); font-size: 13px; }
 .profile-body { min-width: 0; }
 .profile-tabs { display: flex; flex-wrap: wrap; gap: 2px 17px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-.profile-tabs button { margin-bottom: -1px; padding: 10px 2px 12px; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 750; white-space: nowrap; }
-.profile-tabs button:hover, .profile-tabs button[aria-current] { color: var(--accent); }
-.profile-tabs button[aria-current] { border-bottom-color: var(--accent); }
+.profile-tabs a, .profile-tabs span { margin-bottom: -1px; padding: 10px 2px 12px; border-bottom: 2px solid transparent; color: inherit; font-size: 14px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+.profile-tabs a:hover, .profile-tabs [aria-current] { color: var(--accent); }
+.profile-tabs [aria-current] { border-bottom-color: var(--accent); }
 .profile-placeholder p { margin-top: 12px; color: var(--muted); }
 .profile-details { display: grid; gap: 12px; max-width: 460px; margin: 16px 0 0; }
 .profile-details div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
@@ -391,7 +391,7 @@ input[type='radio'] { accent-color: var(--accent); }
   .content, .topbar-inner { padding-inline: 14px; }
   .content { padding-top: 20px; padding-bottom: 17px; }
   .profile-tabs { margin-bottom: 18px; }
-  .profile-tabs button { font-size: 13px; }
+  .profile-tabs a, .profile-tabs span { font-size: 13px; }
   .balance { padding: 4px 7px 4px 5px; font-size: 11px; }
   .balance strong { font-size: 12px; }
   .intro { flex-wrap: wrap; margin-bottom: 15px; }
