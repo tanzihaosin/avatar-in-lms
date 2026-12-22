@@ -21,7 +21,7 @@ let interactionCount = 0
 const dialog = ref(null)
 const modal = ref(null)
 const profileName = 'Алекс Соколов'
-const profileAvatarVariants = ['classic', 'peach']
+const profileAvatarVariants = Object.keys(chickVariants)
 const notice = ref('')
 const { start: startNoticeTimer, stop: stopNoticeTimer } = useTimeoutFn(() => { notice.value = '' }, 4200, { immediate: false })
 
