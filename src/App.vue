@@ -224,15 +224,28 @@ function toggleWear(item) {
                   </button>
                 </div>
 
-                <section class="growth-demo" aria-labelledby="growth-title">
+                <div class="progress-area">
+                  <div class="progress-heading"><div><span class="progress-level">Учебный прогресс</span><strong>Уровень {{ level }}</strong></div><span>{{ money(state.xp) }}<template v-if="nextLevel"> / {{ nextLevel.xp }}</template> XP</span></div>
+                  <div class="progress-track" role="progressbar" aria-label="Прогресс до следующего уровня" :aria-valuenow="Math.round(levelProgress)" aria-valuemin="0" aria-valuemax="100">
+                    <span :style="{ width: levelProgress + '%' }"></span>
+                  </div>
+                  <div class="progress-footer"><p>{{ nextLevel ? `До следующего уровня ещё ${xpRemaining} XP` : 'Максимальный уровень' }}</p></div>
+                  <p class="progress-hint">С ростом учебного опыта меняется облик вашего персонажа.</p>
+                </div>
+
+                <details class="growth-demo" @toggle="!$event.target.open && demoLevel !== null && selectDemoLevel(null)">
+                  <summary>Посмотреть стадии роста</summary>
                   <div class="growth-heading">
-                    <h2 id="growth-title">Демонстрация роста</h2>
+                    <h2>Демонстрация роста</h2>
                     <button v-if="demoLevel !== null" class="text-button" type="button" @click="selectDemoLevel(null)">К моему облику</button>
                   </div>
+                  <p class="growth-hint">Выберите уровень для просмотра. Ваш прогресс при этом не изменится.</p>
                   <div class="growth-levels" role="group" aria-label="Уровень для демонстрации">
                     <button v-for="(entry, index) in levels" :key="entry.xp" type="button" :aria-label="`Уровень ${index + 1}: ${entry.name}`" :aria-pressed="stageLevel === index + 1" @click="selectDemoLevel(index + 1)">{{ index + 1 }}</button>
                   </div>
                   <div class="growth-description" aria-live="polite"><strong>{{ stage.name }}</strong><span>{{ stage.status }}</span></div>
+                </details>
+                <div class="variant-section">
                   <fieldset class="chick-variants">
                     <legend>Вариант птенца</legend>
                     <div class="chick-variant-grid">
@@ -244,16 +257,6 @@ function toggleWear(item) {
                       </button>
                     </div>
                   </fieldset>
-                </section>
-
-                <div class="progress-area">
-                  <div class="progress-heading"><div><span class="progress-level">Учебный прогресс</span><strong>Уровень {{ level }}</strong></div><span>{{ money(state.xp) }}<template v-if="nextLevel"> / {{ nextLevel.xp }}</template> XP</span></div>
-                  <div class="progress-track" role="progressbar" aria-label="Прогресс до следующего уровня" :aria-valuenow="Math.round(levelProgress)">
-                    <span :style="{ width: levelProgress + '%' }"></span>
-                  </div>
-                  <div class="progress-footer">
-                    <p>{{ nextLevel ? `До следующего уровня ещё ${xpRemaining} XP` : 'Максимальный уровень' }}</p>
-                  </div>
                 </div>
               </section>
 
@@ -286,6 +289,8 @@ function toggleWear(item) {
                   </button>
                 </div>
                 <div v-if="preview" class="preview-actions">
+                  <div class="preview-avatar" aria-hidden="true"><SceneDecor :outfit="displayOutfit"/><Avatar :level="stageLevel" :outfit="displayOutfit" :variant="state.variant"/></div>
+                  <div class="preview-content">
                   <div class="preview-title"><strong>{{ preview.name }}</strong><button type="button" class="icon-button" aria-label="Закрыть примерку" @click="preview = null"><Icon name="close" :size="18"/></button></div>
                   <div class="preview-controls">
                     <button v-if="owns(preview.id)" type="button" class="primary small" @click="toggleWear(preview)">{{ isWorn(preview) ? 'Снять' : 'Надеть' }}</button>
@@ -295,6 +300,7 @@ function toggleWear(item) {
                     <button v-else type="button" class="primary small" @click="buy(preview)">Купить и надеть за {{ coins(preview.price) }}</button>
                   </div>
                   <button class="text-button mobile-preview-link" type="button" @click="showFitting"><Icon name="eye" :size="16"/> Посмотреть образ</button>
+                  </div>
                 </div>
                 <p v-else-if="merchandise.length" class="wardrobe-note"><Icon name="eye" :size="17"/> Выберите вещь, чтобы примерить её.</p>
               </section>
