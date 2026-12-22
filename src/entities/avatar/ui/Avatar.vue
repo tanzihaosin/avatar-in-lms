@@ -1,7 +1,8 @@
 <script setup>
 import { computed, ref, useId, watch } from 'vue'
+import { usePreferredReducedMotion } from '@vueuse/core'
 import Accessory from './Accessory.vue'
-import { chickVariants, defaultChickVariant } from './chickVariants'
+import { chickVariants, defaultChickVariant } from '../model/chickVariants'
 
 const props = defineProps({
   level: { type: Number, default: 1 },
@@ -18,6 +19,7 @@ const id = useId()
 const paint = name => `url(#${id}-${name})`
 const fittingKey = slot => `${props.outfit[slot]}-${props.fittingVersions[slot] ?? 0}`
 const reaction = ref(null)
+const reducedMotion = usePreferredReducedMotion()
 const reactionSlots = ['face', 'back', 'chest']
 const reactionEnd = { face: 'avatar-face-nod', back: 'avatar-wing-flap', chest: 'avatar-proud-chest' }
 
@@ -25,7 +27,7 @@ watch(reactionSlots.map(slot => () => props.outfit[slot] && fittingKey(slot)), (
   if (!props.animateOutfit) return
   reaction.value = null
   const index = next.findIndex((key, position) => key && key !== previous[position])
-  if (index === -1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (index === -1 || reducedMotion.value === 'reduce') return
 
   // Let the old pose settle before replaying the same named animation.
   let frame = requestAnimationFrame(() => {
@@ -35,7 +37,7 @@ watch(reactionSlots.map(slot => () => props.outfit[slot] && fittingKey(slot)), (
 })
 
 watch(() => props.interaction?.version, (version, previous, onCleanup) => {
-  if (!version || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!version || reducedMotion.value === 'reduce') return
   reaction.value = null
   let frame = requestAnimationFrame(() => {
     frame = requestAnimationFrame(() => { reaction.value = props.interaction.slot })

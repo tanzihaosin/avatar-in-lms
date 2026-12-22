@@ -1,8 +1,8 @@
 import { computed, ref } from 'vue'
-import { defaultCharacter, items, levels } from './catalog'
-import { chickVariants, defaultChickVariant } from './chickVariants'
+import { defaultCharacter, levels, chickVariants, defaultChickVariant } from '../../../entities/avatar'
+import { items } from '../../../entities/item'
+import { localProgressStorage } from '../api/localProgressStorage'
 
-const key = 'student-avatar:v1'
 const startingBalance = items.reduce((total, item) => total + (item.price ?? 0), 0)
 const newWardrobe = new Set(['sun-hat', 'sailor-collar', 'leaf-pin'])
 const freshState = () => ({
@@ -17,10 +17,10 @@ const freshState = () => ({
   history: [],
 })
 
-export function useProgress() {
+export function useProgress(storage = localProgressStorage) {
   const initial = freshState()
   try {
-    const saved = JSON.parse(localStorage.getItem(key))
+    const saved = storage.load()
     if (saved) {
       const { outfits, character, ...progress } = saved
       Object.assign(initial, progress)
@@ -47,7 +47,7 @@ export function useProgress() {
         if (saved.version === 2 || saved.version === 3) {
           initial.balance += items.filter(item => newWardrobe.has(item.id)).reduce((total, item) => total + item.price, 0)
         }
-        localStorage.setItem(key, JSON.stringify(initial))
+        storage.save(initial)
       }
     }
   } catch {
@@ -60,7 +60,7 @@ export function useProgress() {
     const next = JSON.parse(JSON.stringify(state.value))
     change(next)
     try {
-      localStorage.setItem(key, JSON.stringify(next))
+      storage.save(next)
     } catch {
       // Keep the current session usable when storage is unavailable.
     }

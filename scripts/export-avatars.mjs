@@ -1,13 +1,17 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { resolve, sep } from 'node:path'
 import { createServer } from 'vite'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { chickVariants } from '../src/chickVariants.js'
-import { items, levels } from '../src/catalog.js'
+import { chickVariants } from '../src/entities/avatar/model/chickVariants.js'
+import { items } from '../src/entities/item/model/catalog.js'
+import { levels } from '../src/entities/avatar/model/catalog.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const output = new URL('../public/avatar-kit/', import.meta.url)
+const output = process.env.AVATAR_EXPORT_DIR
+  ? pathToFileURL(resolve(process.env.AVATAR_EXPORT_DIR) + sep)
+  : new URL('../public/avatar-kit/', import.meta.url)
 const viewBox = '0 0 360 320'
 const xmlns = 'http://www.w3.org/2000/svg'
 const server = await createServer({ root, server: { middlewareMode: true, watch: null, ws: false } })
@@ -33,8 +37,8 @@ async function saveSvg(path, prefix, render) {
 }
 
 try {
-  const { default: Avatar } = await server.ssrLoadModule('/src/Avatar.vue')
-  const { default: Accessory } = await server.ssrLoadModule('/src/Accessory.vue')
+  const { default: Avatar } = await server.ssrLoadModule('/src/entities/avatar/ui/Avatar.vue')
+  const { default: Accessory } = await server.ssrLoadModule('/src/entities/avatar/ui/Accessory.vue')
 
   for (const [index] of levels.entries()) {
     const level = index + 1
@@ -54,7 +58,7 @@ try {
       }
     }
   }
-  console.log(`Exported ${levels.length * Object.keys(chickVariants).length} avatars and ${levels.length * items.length} layers to public/avatar-kit.`)
+  console.log(`Exported ${levels.length * Object.keys(chickVariants).length} avatars and ${levels.length * items.length} layers to ${fileURLToPath(output)}.`)
 } finally {
   await server.close()
 }

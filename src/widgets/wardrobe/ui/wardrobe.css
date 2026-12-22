@@ -1,0 +1,41 @@
+.wardrobe { display: flex; flex-direction: column; padding: 18px; scroll-margin-top: 12px; }
+.section-title { display: flex; gap: 11px; align-items: center; }
+.section-title h2 { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
+.section-title p { font-size: 12px; font-weight: 650; color: var(--muted); margin-top: 4px; }
+.heading-icon { width: 41px; height: 41px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: #f0eaff; color: #6e4bda; }
+.heading-icon.mint { background: #e4f7ef; color: #238565; }
+.wardrobe-tabs { display: flex; background: #f4f3f9; padding: 4px; gap: 4px; border-radius: 11px; margin: 15px 0 13px; }
+.wardrobe-tabs button { flex: 1; border: 0; border-radius: 8px; background: transparent; padding: 7px 5px; font-size: 12px; font-weight: 800; color: var(--muted); min-height: 36px; line-height: 1.2; }
+.wardrobe-tabs button[aria-pressed='true'] { color: var(--accent); background: white; box-shadow: 0 1px 5px #2a23551b; }
+.wardrobe-tabs span { display: inline-grid; place-items: center; min-width: 18px; height: 17px; margin-left: 3px; border-radius: 9px; background: #e9e4f6; color: #655486; font-size: 10px; }
+.slot-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.slot-picker button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; min-height: 34px; color: #514965; background: #faf9fd; border: 1px solid #e9e4f3; border-radius: 9px; font-size: 12px; line-height: 1.2; font-weight: 750; }
+.slot-picker button:hover { border-color: #a993ed; }
+.slot-picker button[aria-pressed='true'] { color: var(--accent-dark); background: #eee7ff; border-color: #a993ed; }
+.slot-picker .slot-equipped { color: #267d66; }
+.wardrobe-empty { color: var(--muted); padding: 12px; font-size: 13px; border: 1px dashed var(--line); border-radius: 10px; }
+.item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-content: start; }
+.item-card { min-width: 0; text-align: left; display: grid; grid-template-rows: auto 1fr auto; gap: 4px; padding: 6px 6px 8px; border: 1px solid #eae7f5; background: #fff; border-radius: 13px; position: relative; transition: border-color .15s ease, box-shadow .15s ease; }
+.item-card:hover, .item-card[aria-pressed='true'] { border-color: #a993ed; box-shadow: 0 0 0 1px #a993ed; }
+.item-art { min-width: 0; height: 69px; display: grid; place-items: center; position: relative; border-radius: 9px; overflow: hidden; }
+.item-art svg:not(.item-marker svg) { width: 63px; height: 63px; filter: drop-shadow(0 4px 4px #2a24442c); }
+.item-art.blue { background: linear-gradient(125deg,#edf1ff,#e2e9ff); }
+.item-art.mint { background: linear-gradient(125deg,#e8f8f2,#d9f0ed); }
+.item-art.lilac { background: linear-gradient(125deg,#f2ebff,#e9e1fa); }
+.item-art.peach { background: linear-gradient(125deg,#fff1ea,#f8e7ed); }
+.item-art.gold { background: linear-gradient(125deg,#fff6e1,#fee9be); }
+.item-card > strong, .item-price { margin-inline: 3px; }
+.item-card > strong { font-size: 13px; font-weight: 800; line-height: 1.28; }
+.item-price { display: flex; align-items: center; gap: 3px; font-size: 12px; color: #63536f; font-weight: 800; min-height: 16px; }
+.item-price.equipped { color: #267d66; }
+.item-marker { position: absolute; top: 5px; right: 5px; border-radius: 50%; display: grid; place-items: center; width: 21px; height: 21px; background: #fff9; color: #625a77; }
+.item-marker.owned { color: #27846b; }
+.wardrobe-note { color: var(--muted); font-weight: 650; font-size: 11px; display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; }
+.wardrobe-note svg { color: #795cc6; }
+.preview-actions { margin-top: 12px; padding: 8px 10px; background: #f6f3ff; border: 1px solid #eee7fb; border-radius: 11px; }
+.preview-avatar { display: none; }
+.preview-title, .preview-controls { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; }
+.preview-controls span { display: flex; align-items: center; gap: 5px; color: var(--muted); font-weight: 750; }
+.preview-controls svg { flex-shrink: 0; }
+.preview-controls { min-height: 23px; }
+.mobile-preview-link.text-button { display: none; }
