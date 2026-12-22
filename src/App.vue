@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import Accessory from './Accessory.vue'
 import Avatar from './Avatar.vue'
 import Icon from './Icon.vue'
@@ -18,6 +18,8 @@ const avatarInteraction = ref(null)
 let interactionCount = 0
 const dialog = ref(null)
 const modal = ref(null)
+const accountMenu = ref(null)
+const mobileMenu = ref(null)
 const profileTabs = [
   { id: 'details', label: 'Мои данные', href: 'https://edu.mipt.ru/member/profile/' },
   { id: 'achievements', label: 'Достижения', href: 'https://edu.mipt.ru/member/profile/achievements/' },
@@ -30,6 +32,31 @@ const profileTabs = [
 const profileName = 'Алекс Соколов'
 const notice = ref('')
 let noticeTimeout
+
+function closeMenusOutside(event) {
+  for (const menu of [accountMenu.value, mobileMenu.value]) {
+    if (menu?.open && !menu.contains(event.target)) menu.open = false
+  }
+}
+
+function closeMenusOnEscape(event) {
+  if (event.key !== 'Escape') return
+  for (const menu of [accountMenu.value, mobileMenu.value]) {
+    if (!menu?.open) continue
+    const hadFocus = menu.contains(document.activeElement)
+    menu.open = false
+    if (hadFocus) menu.querySelector('summary')?.focus()
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', closeMenusOutside)
+  document.addEventListener('keydown', closeMenusOnEscape)
+})
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', closeMenusOutside)
+  document.removeEventListener('keydown', closeMenusOnEscape)
+})
 
 const character = defaultCharacter
 const outfit = computed(() => state.value.outfit)
@@ -149,7 +176,7 @@ function toggleWear(item) {
           <a href="https://edu.mipt.ru/member/profile/meroprijatija/active/">Моё обучение</a>
           <a href="https://edu.mipt.ru/member/">Мероприятия</a>
         </nav>
-        <details class="account-menu">
+        <details ref="accountMenu" class="account-menu">
           <summary class="header-profile" aria-label="Меню профиля пользователя">
             <span class="profile-image" aria-hidden="true">
               <SceneDecor v-if="state.portrait === 'character'" :outfit="outfit"/>
@@ -164,7 +191,7 @@ function toggleWear(item) {
             <a href="https://edu.mipt.ru/member/vihod/">Выход</a>
           </div>
         </details>
-        <details class="mobile-navigation">
+        <details ref="mobileMenu" class="mobile-navigation">
           <summary aria-label="Открыть мобильное меню навигации"><span aria-hidden="true">☰</span></summary>
           <nav aria-label="Мобильная навигация">
             <a href="https://edu.mipt.ru/member/profile/meroprijatija/active/">Моё обучение</a>
