@@ -14,7 +14,8 @@ const selectedSlot = ref('head')
 const preview = ref(null)
 const fittingVersions = ref({})
 const demoLevel = ref(null)
-const reacting = ref(false)
+const avatarInteraction = ref(null)
+let interactionCount = 0
 const dialog = ref(null)
 const modal = ref(null)
 const profileTabs = [
@@ -83,14 +84,17 @@ function selectSlot(value) {
 }
 
 function selectDemoLevel(value) {
-  if (value !== demoLevel.value) reacting.value = true
   demoLevel.value = value
 }
 
 function selectChickVariant(variant) {
   if (state.value.variant === variant) return
   update(next => { next.variant = variant })
-  reacting.value = true
+}
+
+function greetAvatar() {
+  interactionCount += 1
+  avatarInteraction.value = { slot: interactionCount % 2 ? 'back' : 'face', version: interactionCount }
 }
 
 async function scrollToGameSection(section) {
@@ -212,11 +216,9 @@ function toggleWear(item) {
                 <div id="character-stage" class="stage" :data-level="stageLevel" :data-character="character">
                   <SceneDecor :outfit="displayOutfit" :fitting-versions="fittingVersions" animate-outfit/>
                   <span class="stage-level"><Icon name="sparkle" :size="15"/> {{ demoLevel !== null ? 'Демо · ' : '' }}Уровень {{ stageLevel }}</span>
-                  <button class="character-art" :class="{ 'is-reacting': reacting }" type="button" :aria-label="`Оживить аватара: ${characters[character]}, уровень ${stageLevel}`" @click="reacting = true">
-                    <Avatar :level="stageLevel" :outfit="displayOutfit" :variant="state.variant" :fitting-versions="fittingVersions" animate-outfit @animationend.self="reacting = false"/>
-                    <Icon class="avatar-sparkle avatar-sparkle-left" name="sparkle" :size="25"/>
-                    <Icon class="avatar-sparkle avatar-sparkle-right" name="sparkle" :size="18"/>
-                    <span class="avatar-action-label">Оживить</span>
+                  <button class="character-art" type="button" :aria-label="`Поприветствовать аватара: ${characters[character]}, уровень ${stageLevel}`" @click="greetAvatar">
+                    <Avatar :level="stageLevel" :outfit="displayOutfit" :variant="state.variant" :fitting-versions="fittingVersions" :interaction="avatarInteraction" animate-outfit/>
+                    <span class="avatar-action-label">Нажмите на меня ✨</span>
                   </button>
                   <div v-if="isPreviewing" class="stage-preview"><Icon name="eye" :size="15"/> Примерка</div>
                 </div>

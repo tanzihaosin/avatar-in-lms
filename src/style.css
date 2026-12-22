@@ -102,8 +102,9 @@ h1 { font-size: clamp(26px, 3vw, 35px); font-weight: 800; letter-spacing: -.035e
   flex: 1;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse at 48% 47%, #fff7eb 4%, #fcebdc 52%, #fae6d5 100%);
+  background: radial-gradient(ellipse at 50% 20%, #fffaf2 0%, #fff0de 58%, #f8dccb 100%);
 }
+.stage:not(:has(.scene-background))::before { content: ''; position: absolute; z-index: -1; left: -10%; right: -10%; bottom: -48px; height: 110px; border-radius: 50% 50% 0 0; background: linear-gradient(#f3c7a9, #edb79b); }
 .scene-background, .scene-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .scene-background { z-index: -2; }
 .scene-frame { z-index: 2; }
@@ -132,7 +133,7 @@ h1 { font-size: clamp(26px, 3vw, 35px); font-weight: 800; letter-spacing: -.035e
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(83%, 306px);
+  width: min(88%, 340px);
   aspect-ratio: 1;
   border: 0;
   border-radius: 50%;
@@ -140,34 +141,21 @@ h1 { font-size: clamp(26px, 3vw, 35px); font-weight: 800; letter-spacing: -.035e
   background: none;
   transform: translate(-50%, -50%);
 }
-.character-art::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 31% 22%, #ffc29c, #f3a27f 62%, #e38c70);
-  transition: opacity .3s ease;
-}
-.stage:has(.scene-background:not(.fitting-enter-from, .fitting-leave-to)) .character-art::before { opacity: 0; }
 .avatar-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.character-art > .avatar-svg { position: absolute; bottom: 0; left: 50%; width: 106%; transform: translateX(-50%); }
-.avatar-action-label { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); padding: 3px 11px; border-radius: 999px; background: #fff1df; color: #5d3835; font-size: 11px; font-weight: 800; }
+.character-art > .avatar-svg { position: absolute; bottom: 0; left: 50%; width: 112%; transform: translateX(-50%); transform-origin: 50% 85%; animation: avatar-idle 3.6s ease-in-out infinite; }
+.stage .avatar-svg:not([data-reaction]) [data-layer='eye'] > * { transform-box: fill-box; transform-origin: center; animation: avatar-idle-blink 6s ease-in-out infinite; }
+.avatar-action-label { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border: 1px solid #fff; border-radius: 999px; background: #fff9ef; color: #72433b; font-size: 11px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 9px #a85d3824; }
 .character-art:hover .avatar-action-label, .character-art:focus-visible .avatar-action-label { background: #fff; }
-.avatar-sparkle { position: absolute; opacity: 0; color: #fff6bf; fill: #fff6bf; filter: drop-shadow(0 0 3px #a75c32); }
-.avatar-sparkle-left { left: 23%; top: 42%; }
-.avatar-sparkle-right { right: 23%; top: 34%; }
-.character-art.is-reacting > .avatar-svg { animation: avatar-hop .64s ease-in-out; }
-.character-art.is-reacting .avatar-sparkle { animation: avatar-sparkle .64s ease-out; }
 .avatar-growth { transition: transform .5s cubic-bezier(.17,.7,.25,1.22); }
-.avatar-svg[data-reaction='face'] [data-layer='eye'] > * { animation: avatar-blink .48s .22s ease-in-out; }
-.avatar-svg[data-reaction='face'] :is([data-reacting-head], [data-layer='headwear']) { animation: avatar-face-nod .48s .22s ease-in-out; }
+.avatar-svg[data-reaction='face'] [data-layer='eye'] > * { animation: avatar-blink .9s .1s ease-in-out; }
+.avatar-svg[data-reaction='face'] :is([data-reacting-head], [data-layer='headwear']) { animation: avatar-face-nod .9s .1s ease-in-out; }
 .avatar-svg[data-reaction='back'] .avatar-wing-motion {
   --wing-opening: 31deg;
   transform-origin: 124px 151px;
-  animation: avatar-wing-flap .68s .18s ease-in-out;
+  animation: avatar-wing-flap 1.1s .1s ease-in-out;
 }
 .avatar-svg[data-form='5'][data-reaction='back'] .avatar-wing-motion { --wing-opening: 13deg; }
-.avatar-svg[data-reaction='back'] [data-starter-wings] { animation: avatar-starter-wings .68s .18s ease-in-out both; }
+.avatar-svg[data-reaction='back'] [data-starter-wings] { animation: avatar-starter-wings 1.1s .1s ease-in-out both; }
 .avatar-svg[data-reaction='chest'] .avatar-chest-motion { transform-origin: 180px 258px; animation: avatar-proud-chest .6s .25s ease-in-out; }
 .avatar-svg[data-reaction='chest'] [data-layer='chest'] { animation: avatar-proud-pin .6s .25s ease-in-out; }
 
@@ -206,15 +194,13 @@ h1 { font-size: clamp(26px, 3vw, 35px); font-weight: 800; letter-spacing: -.035e
 .stage .shooting-star { opacity: 0; animation: shooting-star 7s ease-out infinite; }
 .stage .aurora-ribbon { animation: aurora-drift 7s ease-in-out infinite alternate; }
 
-@keyframes avatar-hop {
-  0%, 100% { transform: translateX(-50%); }
-  18% { transform: translate(-50%, 5px) scale(1.035, .98); }
-  47% { transform: translate(-50%, -23px) rotate(-3deg); }
-  75% { transform: translate(-50%, 3px) scale(1.028, .99); }
+@keyframes avatar-idle {
+  0%, 100% { transform: translateX(-50%) rotate(-1deg); }
+  50% { transform: translate(-50%, -5px) rotate(1deg); }
 }
-@keyframes avatar-sparkle {
-  0%, 100% { opacity: 0; transform: translateY(3px) scale(.7); }
-  40% { opacity: 1; transform: translateY(-7px) scale(1); }
+@keyframes avatar-idle-blink {
+  0%, 44%, 48%, 100% { scale: 1; }
+  46% { scale: 1 .08; }
 }
 @keyframes firefly {
   from { opacity: .32; transform: translate(-1px, 2px); }
@@ -422,7 +408,7 @@ input[type='radio'] { accent-color: var(--accent); }
   .intro { flex-wrap: wrap; margin-bottom: 15px; }
   .intro p { font-size: 13px; }
   .stage { min-height: 295px; }
-  .character-art { width: min(83%, 270px); }
+  .character-art { width: min(88%, 300px); }
   .growth-demo { padding: 0 12px; }
   .growth-demo[open] { padding-bottom: 12px; }
   .variant-section { padding: 0 12px 12px; }
@@ -439,6 +425,7 @@ input[type='radio'] { accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .stage :is(.forest-firefly, .space-stars, .space-planet, .shooting-star, .aurora-ribbon) { animation: none; }
+  .character-art > .avatar-svg, .stage .avatar-svg:not([data-reaction]) [data-layer='eye'] > * { animation: none; }
   .fitting-enter-from > g, .fitting-leave-to > g { transform: none; }
   .avatar-svg[data-reaction] * { animation-delay: 0s !important; }
 }

@@ -11,6 +11,7 @@ const props = defineProps({
   thumbnail: Boolean,
   animateOutfit: Boolean,
   fittingVersions: { type: Object, default: () => ({}) },
+  interaction: { type: Object, default: null },
 })
 
 const id = useId()
@@ -29,6 +30,15 @@ watch(reactionSlots.map(slot => () => props.outfit[slot] && fittingKey(slot)), (
   // Let the old pose settle before replaying the same named animation.
   let frame = requestAnimationFrame(() => {
     frame = requestAnimationFrame(() => { reaction.value = reactionSlots[index] })
+  })
+  onCleanup(() => cancelAnimationFrame(frame))
+})
+
+watch(() => props.interaction?.version, (version, previous, onCleanup) => {
+  if (!version || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  reaction.value = null
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => { reaction.value = props.interaction.slot })
   })
   onCleanup(() => cancelAnimationFrame(frame))
 })
