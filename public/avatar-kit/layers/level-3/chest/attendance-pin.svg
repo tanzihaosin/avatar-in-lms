@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="3" data-variant="classic">
   <g class="avatar-growth" transform="translate(180 278) scale(0.9) translate(-180 -278)">
-    <g data-layer="chest" transform="translate(184 191) scale(.54)">
-      <g>
+    <g data-layer="chest" transform="translate(191 204.32) scale(.42)">
+      <g data-item="attendance-pin">
         <defs>
           <linearGradient id="attendance-pin-3-1-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
             <stop stop-color="#8baaff"/>

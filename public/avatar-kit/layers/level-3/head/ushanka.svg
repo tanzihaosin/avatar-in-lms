@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="3" data-variant="classic">
+  <g class="avatar-growth" transform="translate(180 278) scale(0.9) translate(-180 -278)">
+    <g data-layer="headwear" transform="translate(0 8) translate(0 0) translate(105 -6) scale(1.50 1.06)">
+      <g data-item="ushanka">
+        <defs>
+          <linearGradient id="ushanka-3-1-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#8baaff"/>
+            <stop offset=".55" stop-color="#486beb"/>
+            <stop offset="1" stop-color="#303eae"/>
+          </linearGradient>
+          <linearGradient id="ushanka-3-1-mint" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#85dfcf"/>
+            <stop offset=".45" stop-color="#39a99c"/>
+            <stop offset="1" stop-color="#217a76"/>
+          </linearGradient>
+          <linearGradient id="ushanka-3-1-purple" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#8d85bd"/>
+            <stop offset=".5" stop-color="#534b83"/>
+            <stop offset="1" stop-color="#2e284f"/>
+          </linearGradient>
+          <linearGradient id="ushanka-3-1-gold" x2=".3" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#fff1a0"/>
+            <stop offset=".43" stop-color="#ffd169"/>
+            <stop offset="1" stop-color="#dd8a37"/>
+          </linearGradient>
+        </defs>
+        <g stroke-linejoin="round">
+          <path d="M12 57Q9 22 40 18Q71 12 84 35Q90 47 87 64L81 86Q74 91 69 78L68 65H29L26 80Q22 90 15 85Z" fill="url(#ushanka-3-1-blue)" stroke="#384362" stroke-width="2"/>
+          <path d="M13 54Q19 47 27 51L26 74L22 83Q15 87 14 76ZM72 52Q83 46 88 54L84 77Q80 89 75 80Z" fill="#cbbfb5" stroke="#7f7477" stroke-width="2"/>
+          <path d="M18 46Q21 38 32 39Q51 42 70 38Q81 37 82 48L80 60Q46 69 20 60Z" fill="#eadfd2" stroke="#887d7e" stroke-width="2"/>
+          <path d="m26 48 3-3m4 12 4-4m8-6 3-3m8 10 4-4m9-4 4-3" stroke="#b8aaa5" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

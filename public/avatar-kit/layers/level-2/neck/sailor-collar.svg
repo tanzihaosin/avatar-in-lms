@@ -2,7 +2,7 @@
   <g class="avatar-growth" transform="translate(180 278) scale(0.86) translate(-180 -278)">
     <g transform="translate(0 18)">
       <g data-layer="neck" transform="translate(123 120) scale(1.14)">
-        <g>
+        <g data-item="sailor-collar">
           <defs>
             <linearGradient id="sailor-collar-2-1-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
               <stop stop-color="#8baaff"/>

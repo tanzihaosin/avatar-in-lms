@@ -24,14 +24,56 @@ const frames = {
 </script>
 
 <template>
-  <g>
+  <g :data-item="item">
     <defs>
       <linearGradient :id="id + '-blue'" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8baaff"/><stop offset=".55" stop-color="#486beb"/><stop offset="1" stop-color="#303eae"/></linearGradient>
       <linearGradient :id="id + '-mint'" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#85dfcf"/><stop offset=".45" stop-color="#39a99c"/><stop offset="1" stop-color="#217a76"/></linearGradient>
       <linearGradient :id="id + '-purple'" x2=".25" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8d85bd"/><stop offset=".5" stop-color="#534b83"/><stop offset="1" stop-color="#2e284f"/></linearGradient>
       <linearGradient :id="id + '-gold'" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff1a0"/><stop offset=".43" stop-color="#ffd169"/><stop offset="1" stop-color="#dd8a37"/></linearGradient>
     </defs>
-    <g v-if="item === 'ribbon'">
+    <g v-if="item === 'ushanka'" stroke-linejoin="round">
+      <path d="M12 57Q9 22 40 18Q71 12 84 35Q90 47 87 64L81 86Q74 91 69 78L68 65H29L26 80Q22 90 15 85Z" :fill="fill('blue')" stroke="#384362" stroke-width="2"/>
+      <path d="M13 54Q19 47 27 51L26 74L22 83Q15 87 14 76ZM72 52Q83 46 88 54L84 77Q80 89 75 80Z" fill="#cbbfb5" stroke="#7f7477" stroke-width="2"/>
+      <path d="M18 46Q21 38 32 39Q51 42 70 38Q81 37 82 48L80 60Q46 69 20 60Z" fill="#eadfd2" stroke="#887d7e" stroke-width="2"/>
+      <path d="m26 48 3-3m4 12 4-4m8-6 3-3m8 10 4-4m9-4 4-3" stroke="#b8aaa5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g v-else-if="item === 'neck-medal'">
+      <path d="M9 25Q17 26 23 24L50 57L77 24Q84 26 91 25L55 67H45Z" :fill="fill('blue')" stroke="#394d84" stroke-width="2"/>
+      <path d="m17 27 33 37 34-37" fill="none" stroke="#cddcfe" stroke-width="2"/>
+      <circle cx="50" cy="66" r="4" fill="none" stroke="#b27e36" stroke-width="3"/>
+      <circle cx="50" cy="81" r="14" :fill="fill('gold')" stroke="#9f7038" stroke-width="2"/>
+      <circle cx="50" cy="81" r="10" fill="none" stroke="#ffebaf"/>
+      <path d="m50 73 2.5 5 6 .8-4.4 4.3 1 6-5.1-3-5.1 3 1-6-4.4-4.3 6-.8Z" fill="#b27832"/>
+    </g>
+    <g v-else-if="item === 'parachute'">
+      <path d="M4 38 43 85M23 35l21 50m33-50L56 85m40-47L57 85" fill="none" stroke="#506680" stroke-width="1.3"/>
+      <path d="M3 40Q7 7 50 6Q91 6 97 40Q85 32 76 40Q65 32 52 40Q38 32 25 40Q14 33 3 40Z" :fill="fill('mint')" stroke="#336e70" stroke-width="1.6"/>
+      <path d="M3 39Q13 13 39 8Q24 18 25 39Q13 33 3 39ZM51 7Q72 13 76 39Q64 32 52 39Z" fill="#ffd08d"/>
+      <path d="M25 39Q24 21 40 9m11-2 1 30m24 1Q73 17 58 9" fill="none" stroke="#518d86" stroke-width=".9"/>
+      <rect x="40" y="80" width="20" height="13" rx="4" fill="#c58d58" stroke="#805d44" stroke-width="1.4"/>
+    </g>
+    <g v-else-if="item === 'lab'">
+      <rect width="100" height="100" :rx="worn ? 0 : 14" fill="#cee4e5"/>
+      <path d="M0 21h100M0 45h100M0 68h100M21 0v21m31 0v24m27 0v23" stroke="#b8d4d7" fill="none"/>
+      <rect x="64" y="15" width="27" height="21" rx="2" fill="#589197"/>
+      <path d="m67 29 5-1 3-7 4 11 4-6h5" stroke="#b3f4dc" stroke-width="1.5" fill="none"/>
+      <path d="M0 55h34v3H0zm0 26h100v6H0z" fill="#708e97"/>
+      <path d="M10 32h7v10l7 9q1 4-3 4H6q-4 0-2-4l6-9Z" fill="#ecfaff" stroke="#6f9ba4" stroke-width="1.3"/>
+      <path d="m8 47 11-1 4 7H5Z" fill="#70b6ae"/>
+      <path d="M76 58h5v12l5 9H71l5-9Z" fill="#ae9acb" stroke="#7b7695"/>
+      <path d="M86 62h6v17h-6Z" fill="#94c7cf" stroke="#6e98a0"/>
+      <path d="M0 87h100v13H0Z" fill="#b5cace"/>
+    </g>
+    <g v-else-if="item === 'pixel-world'" shape-rendering="crispEdges">
+      <rect width="100" height="100" :rx="worn ? 0 : 14" fill="#a4d7e4"/>
+      <path d="M12 14h10v4h4v10H12v-4H8v-7h4Z" fill="#ffdb90"/>
+      <path d="M55 18h8v-5h12v4h8v5H55ZM2 38h9v-5h12v4h8v4H2Z" fill="#ecf6e8"/>
+      <path d="M0 61h12V50h10V40h9v10h9v9h13v8h10V54h11V43h12v12h9v8h5v37H0Z" fill="#86bda8"/>
+      <path d="M0 73h15v-6h18v9h30v-6h17v-9h20v39H0Z" fill="#497e64"/>
+      <path d="M0 80h15v-6h18v9h30v-6h17v-9h20v32H0Z" fill="#986e55"/>
+      <path d="M3 84h7v4H3zm21-4h5v5h-5zm45 4h7v4h-7zm15-9h8v4h-8z" fill="#c89265"/>
+    </g>
+    <g v-else-if="item === 'ribbon'">
       <path d="M33 48 15 84l19-5 10 15 10-38m9-7 22 34-20-4-9 15-11-39" :fill="fill('blue')" stroke="#4054b1" stroke-width="2"/>
       <path d="m50 8 8 5 10 1 5 8 8 6-1 10 2 10-7 7-5 9-10 1-10 5-9-5-10-1-5-8-8-7 2-10-1-10 8-7 5-8 10-1Z" :fill="fill('blue')" stroke="#5f7fe1" stroke-width="2"/>
       <circle cx="50" cy="39" r="22" fill="#b5c7ff" stroke="#e0e9ff" stroke-width="2"/>
@@ -222,9 +264,19 @@ const frames = {
         class="forest-firefly" :style="{ '--drift-delay': -index * .7 + 's' }" :cx="cx" :cy="cy" r="3.7" :fill="fill('firefly')"/>
     </g>
     <g v-else-if="frames[item]" fill="none">
+      <rect v-if="item === 'neon-frame'" :x="worn ? 2.7 : 14" :y="worn ? 2.8 : 14" :width="worn ? 94.6 : 72" :height="worn ? 94.4 : 72" rx="4" stroke="#cf73ff" :stroke-width="worn ? 4.3 : 10" opacity=".25"/>
       <rect :x="worn ? 1.1 : 13" :y="worn ? 1.5 : 13" :width="worn ? 97.8 : 74" :height="worn ? 97 : 74" :rx="worn ? 3 : 10" :stroke="frames[item][0]" :stroke-width="worn ? 1.9 : 7"/>
       <rect :x="worn ? 1.8 : 13" :y="worn ? 2.4 : 13" :width="worn ? 96.4 : 74" :height="worn ? 95.2 : 74" :rx="worn ? 2.5 : 10" :stroke="frames[item][2]" :stroke-width="worn ? .95 : 4.5"/>
       <rect :x="worn ? 2.25 : 15" :y="worn ? 2.95 : 15" :width="worn ? 95.5 : 70" :height="worn ? 94.1 : 70" :rx="worn ? 2.2 : 8" :stroke="frames[item][1]" :stroke-width="worn ? .45 : 1.5"/>
+      <g v-if="item === 'metal-frame' || item === 'gold-frame'" :transform="worn ? undefined : 'translate(10 10) scale(.8)'">
+        <g v-for="angle in [0,90,180,270]" :key="angle" :transform="`rotate(${angle} 50 50)`">
+          <g v-if="item === 'metal-frame'">
+            <circle cx="3" cy="3.3" :r="worn ? 1.35 : 2.7" fill="#ced8e5" stroke="#596578" stroke-width=".55"/>
+            <path d="m2.4 3.8 1.2-1" stroke="#647284" stroke-width=".5"/>
+          </g>
+          <path v-else d="M2 10V3h7M3 7q3-4 7-3Q8 7 5 6Z" fill="#ffe3a3" stroke="#ab793b" stroke-width=".55"/>
+        </g>
+      </g>
       <path v-if="item === 'crystal-frame'" :d="worn ? 'm5 2 2 3-2 3-2-3Zm90 0 2 3-2 3-2-3ZM5 92l2 3-2 3-2-3Zm90 0 2 3-2 3-2-3Z' : 'm15 9 5 6-5 6-5-6Zm70 0 5 6-5 6-5-6ZM15 79l5 6-5 6-5-6Zm70 0 5 6-5 6-5-6Z'" fill="#d4f7ff" stroke="#58a4bd" :stroke-width="worn ? .45 : 1.5"/>
     </g>
   </g>

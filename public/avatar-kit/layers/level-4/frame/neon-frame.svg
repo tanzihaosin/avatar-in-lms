@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" fill="none" data-layer="frame">
   <g transform="scale(3.6 3.2)">
-    <g>
+    <g data-item="neon-frame">
       <defs>
         <linearGradient id="neon-frame-4-0-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
           <stop stop-color="#8baaff"/>
@@ -24,6 +24,7 @@
         </linearGradient>
       </defs>
       <g fill="none">
+        <rect x="2.7" y="2.8" width="94.6" height="94.4" rx="4" stroke="#cf73ff" stroke-width="4.3" opacity=".25"/>
         <rect x="1.1" y="1.5" width="97.8" height="97" rx="3" stroke="#332256" stroke-width="1.9"/>
         <rect x="1.8" y="2.4" width="96.4" height="95.2" rx="2.5" stroke="#a76aff" stroke-width="0.95"/>
         <rect x="2.25" y="2.95" width="95.5" height="94.1" rx="2.2" stroke="#f68bff" stroke-width="0.45"/>

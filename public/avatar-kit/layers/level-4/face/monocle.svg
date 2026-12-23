@@ -2,7 +2,7 @@
   <g class="avatar-growth" transform="translate(180 278) scale(0.94) translate(-180 -278)">
     <g transform="translate(0 1)">
       <g data-layer="facewear" transform="translate(102 36) scale(1.56 1.51)">
-        <g>
+        <g data-item="monocle">
           <defs>
             <linearGradient id="monocle-4-1-blue" x2=".2" y2="1" gradientUnits="objectBoundingBox">
               <stop stop-color="#8baaff"/>

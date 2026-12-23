@@ -61,7 +61,7 @@ const forms = [
 const formIndex = computed(() => Math.min(forms.length - 1, Math.max(0, props.level - 1)))
 const form = computed(() => forms[formIndex.value])
 const thumbnailBounds = ['64 84 232 232', '54 64 252 252', '41 46 278 278', '23 23 314 314', '16 14 328 328']
-const viewBox = computed(() => props.thumbnail ? thumbnailBounds[formIndex.value] : '0 0 360 320')
+const viewBox = computed(() => props.thumbnail && props.outfit.back === 'parachute' ? '32 4 296 296' : props.thumbnail ? thumbnailBounds[formIndex.value] : '0 0 360 320')
 const flying = computed(() => formIndex.value === forms.length - 1)
 const growth = computed(() => `translate(180 278) scale(${form.value.scale}) translate(-180 -278)`)
 const bodyWidth = computed(() => `translate(180 0) scale(${design.value.width} 1) translate(-180 0)`)
@@ -77,7 +77,10 @@ const featherRows = [
   [141, 160, 181, 202, 219],
   [152, 171, 192, 209],
 ]
+const hatOffset = computed(() => ({ clockwork: 11, origami: 3, firebird: -3 }[props.variant] ?? 0))
+const chestFit = computed(() => `translate(191 ${200 + form.value.headY * .54}) scale(.42)`)
 const headwear = {
+  ushanka: 'translate(105 -6) scale(1.50 1.06)',
   'baseball-cap': 'translate(102 -3) scale(1.5 1.02)',
   beret: 'translate(107 -3) scale(1.45 1.04)',
   cap: 'translate(110 8) scale(1.42 .92)',
@@ -119,7 +122,7 @@ const headwear = {
     <ellipse v-if="!layerOnly" data-layer="shadow" cx="180" cy="279" :rx="118 * form.scale" ry="15" :fill="paint('shadow')"/>
     <g class="avatar-growth" :transform="growth">
       <Transition name="fitting" :css="animateOutfit">
-        <g v-if="outfit.back" :key="fittingKey('back')" data-layer="back" transform="translate(77 115) scale(2.06 1.66)">
+        <g v-if="outfit.back" :key="fittingKey('back')" data-layer="back" :transform="outfit.back === 'parachute' ? `translate(48 ${form.headY + 1}) scale(2.64 2.23)` : 'translate(77 115) scale(2.06 1.66)'">
           <Accessory :item="outfit.back" worn/>
         </g>
       </Transition>
@@ -233,19 +236,19 @@ const headwear = {
           </g>
         </Transition>
         <Transition name="fitting" :css="animateOutfit">
-          <g v-if="outfit.neck" :key="fittingKey('neck')" data-layer="neck" :transform="outfit.neck === 'scarf' ? 'translate(101 131) scale(1.59 1.08)' : 'translate(123 120) scale(1.14)'">
+          <g v-if="outfit.neck" :key="fittingKey('neck')" data-layer="neck" :transform="outfit.neck === 'scarf' ? 'translate(101 131) scale(1.59 1.08)' : outfit.neck === 'neck-medal' ? 'translate(125 139) scale(1.10 .88)' : 'translate(123 120) scale(1.14)'">
             <Accessory :item="outfit.neck" worn/>
           </g>
         </Transition>
       </g>
 
       <Transition name="fitting" :css="animateOutfit">
-        <g v-if="outfit.chest" :key="fittingKey('chest')" data-layer="chest" transform="translate(184 191) scale(.54)">
+        <g v-if="outfit.chest" :key="fittingKey('chest')" data-layer="chest" :transform="chestFit">
           <Accessory :item="outfit.chest" worn/>
         </g>
       </Transition>
       <Transition name="fitting" :css="animateOutfit">
-        <g v-if="outfit.head" :key="fittingKey('head')" data-layer="headwear" :transform="`${headPose} ${headwear[outfit.head]}`">
+        <g v-if="outfit.head" :key="fittingKey('head')" data-layer="headwear" :transform="`${headPose} translate(0 ${hatOffset}) ${headwear[outfit.head]}`">
           <Accessory :item="outfit.head" worn/>
         </g>
       </Transition>

@@ -10,6 +10,7 @@ export const slots = [
 
 export const items = [
   { id: 'baseball-cap', name: 'Кепка', slot: 'head', shade: 'blue', price: 45 },
+  { id: 'ushanka', name: 'Ушанка', slot: 'head', shade: 'blue', price: 80 },
   { id: 'beret', name: 'Малиновый берет', slot: 'head', shade: 'peach', price: 65 },
   { id: 'classic-crown', name: 'Корона', slot: 'head', shade: 'gold', price: 160 },
   { id: 'sun-hat', name: 'Соломенная панама', slot: 'head', shade: 'gold', price: 75 },
@@ -21,8 +22,12 @@ export const items = [
   { id: 'bow', name: 'Галстук-бабочка', slot: 'neck', shade: 'peach', price: 35 },
   { id: 'bandana', name: 'Бандана путешественника', slot: 'neck', shade: 'blue', price: 55 },
   { id: 'sailor-collar', name: 'Морской воротник', slot: 'neck', shade: 'blue', price: 85 },
+  { id: 'neck-medal', name: 'Медаль на ленте', slot: 'neck', shade: 'gold', price: 80 },
+  { id: 'parachute', name: 'Парашют', slot: 'back', shade: 'mint', price: 125 },
   { id: 'cape', name: 'Плащ героя', slot: 'back', shade: 'peach', price: 100 },
   { id: 'space', name: 'Планета с кольцами', slot: 'background', shade: 'lilac', price: 90 },
+  { id: 'lab', name: 'Лаборатория', slot: 'background', shade: 'blue', price: 85 },
+  { id: 'pixel-world', name: 'Пиксельный мир', slot: 'background', shade: 'mint', price: 75 },
   { id: 'forest', name: 'Лес светлячков', slot: 'background', shade: 'mint', price: 55 },
   { id: 'metal-frame', name: 'Металлическая', slot: 'frame', shade: 'blue', price: 60 },
   { id: 'neon-frame', name: 'Неоновая', slot: 'frame', shade: 'lilac', price: 120 },

@@ -26,22 +26,22 @@
 
 ## Файлы одежды и аксессуаров
 
-В каждой папке `layers/level-1/` … `layers/level-5/` лежит один и тот же набор из 30 файлов. Положение и масштаб каждого элемента уже рассчитаны для его уровня. Все десять вариантов птенца используют общие точки крепления. Например, [соломенная панама для уровня 3](layers/level-3/head/sun-hat.svg) подходит любому птенцу третьего уровня.
+В каждой папке `layers/level-1/` … `layers/level-5/` лежит один и тот же набор из 35 файлов. Положение и масштаб каждого элемента уже рассчитаны для его уровня. В приложении головные уборы и лицевые аксессуары учитывают наклон и форму головы каждого варианта. Отдельные SVG-слои экспортированы с посадкой классического птенца. Например, [соломенная панама для уровня 3](layers/level-3/head/sun-hat.svg) подходит любому птенцу третьего уровня.
 
 | Папка слота | Файлы в каждой папке уровня |
 | --- | --- |
-| `background` | `space.svg`, `forest.svg`, `night-sky.svg` |
-| `back` | `cape.svg` |
+| `background` | `space.svg`, `forest.svg`, `night-sky.svg`, `lab.svg`, `pixel-world.svg` |
+| `back` | `cape.svg`, `parachute.svg` |
 | `face` | `glasses.svg`, `monocle.svg`, `vr.svg`, `visor.svg` |
-| `neck` | `scarf.svg`, `bow.svg`, `bandana.svg`, `sailor-collar.svg` |
+| `neck` | `scarf.svg`, `bow.svg`, `bandana.svg`, `sailor-collar.svg`, `neck-medal.svg` |
 | `chest` | `ribbon.svg`, `star-pin.svg`, `leaf-pin.svg`, `wood-medal.svg`, `bronze-medal.svg`, `silver-medal.svg`, `gold-medal.svg`, `attendance-pin.svg`, `code-pin.svg` |
-| `head` | `baseball-cap.svg`, `beret.svg`, `classic-crown.svg`, `sun-hat.svg`, `cap.svg` |
+| `head` | `baseball-cap.svg`, `beret.svg`, `classic-crown.svg`, `sun-hat.svg`, `cap.svg`, `ushanka.svg` |
 | `frame` | `metal-frame.svg`, `neon-frame.svg`, `gold-frame.svg`, `crystal-frame.svg` |
 
 ## Порядок наложения снизу вверх
 
 1. Фон (`background`).
-2. Плащ (`back`).
+2. Плащ или парашют (`back`).
 3. Аватар нужного варианта и уровня (`avatars`).
 4. Предмет для лица (`face`). Для замены встроенных круглых очков скройте группу `data-layer="glasses"` в SVG аватара.
 5. Шарф, воротник или другой предмет на шею (`neck`).
