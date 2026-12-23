@@ -6,30 +6,30 @@
       <stop offset="1" stop-color="#a75037" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="toffee-3-0-body" cx=".33" cy=".22" r=".81">
-      <stop offset="0" stop-color="#ffe2a2"/>
-      <stop offset="0.38" stop-color="#e9a35b"/>
-      <stop offset="0.76" stop-color="#b66533"/>
-      <stop offset="1" stop-color="#733a24"/>
+      <stop offset="0" stop-color="#fff4b9"/>
+      <stop offset="0.38" stop-color="#f4d271"/>
+      <stop offset="0.76" stop-color="#dea444"/>
+      <stop offset="1" stop-color="#a57139"/>
     </radialGradient>
     <radialGradient id="toffee-3-0-head" cx=".35" cy=".24" r=".78">
-      <stop offset="0" stop-color="#fffaf0"/>
-      <stop offset="0.52" stop-color="#fff0cc"/>
-      <stop offset="0.84" stop-color="#e5c296"/>
-      <stop offset="1" stop-color="#b1845f"/>
+      <stop offset="0" stop-color="#fff9ce"/>
+      <stop offset="0.52" stop-color="#ffeb99"/>
+      <stop offset="0.84" stop-color="#e3c16b"/>
+      <stop offset="1" stop-color="#b89256"/>
     </radialGradient>
     <linearGradient id="toffee-3-0-feather" x2=".72" y2="1">
-      <stop offset="0" stop-color="#ffdf9c"/>
-      <stop offset="0.48" stop-color="#d59353"/>
-      <stop offset="1" stop-color="#a64f28"/>
+      <stop offset="0" stop-color="#ffe7ac"/>
+      <stop offset="0.48" stop-color="#f9b975"/>
+      <stop offset="1" stop-color="#cb622e"/>
     </linearGradient>
     <linearGradient id="toffee-3-0-ivory" x2=".7" y2="1">
-      <stop stop-color="#fffaf0"/>
-      <stop offset="1" stop-color="#e5c296"/>
+      <stop stop-color="#fff9ce"/>
+      <stop offset="1" stop-color="#e3c16b"/>
     </linearGradient>
     <radialGradient id="toffee-3-0-eye" cx=".36" cy=".34" r=".64">
-      <stop offset="0" stop-color="#b5ad66"/>
-      <stop offset="0.62" stop-color="#767442"/>
-      <stop offset="1" stop-color="#43432b"/>
+      <stop offset="0" stop-color="#cf9553"/>
+      <stop offset="0.62" stop-color="#95502a"/>
+      <stop offset="1" stop-color="#49281c"/>
     </radialGradient>
     <linearGradient id="toffee-3-0-beak" x2=".36" y2="1">
       <stop stop-color="#ffd68a"/>
@@ -37,10 +37,10 @@
       <stop offset="1" stop-color="#ad4a22"/>
     </linearGradient>
     <linearGradient id="toffee-3-0-lens" x2=".28" y2="1">
-      <stop offset="0" stop-color="#d6b684"/>
-      <stop offset="0.45" stop-color="#71533b"/>
-      <stop offset="0.73" stop-color="#98744d"/>
-      <stop offset="1" stop-color="#47352c"/>
+      <stop offset="0" stop-color="#d3a47e"/>
+      <stop offset="0.45" stop-color="#78492f"/>
+      <stop offset="0.73" stop-color="#9a5b39"/>
+      <stop offset="1" stop-color="#4a2c25"/>
     </linearGradient>
     <clipPath id="toffee-3-0-body-clip">
       <path d="M122 155C131 125 227 125 239 155C254 192 246 232 222 256C200 276 160 276 138 256C114 232 107 192 122 155Z"/>
@@ -52,9 +52,9 @@
       <path d="M152 245Q162 246 166 254L164 269Q178 270 179 275Q176 279 163 275Q164 280 159 280L151 275L142 278Q133 276 142 272L152 268Z"/>
       <path d="M194 254Q199 247 207 246L209 269Q225 273 221 277Q217 279 210 275L203 280Q198 281 198 275Q185 280 183 275Q184 271 196 269Z"/>
     </g>
-    <g data-layer="body" transform="translate(180 0) scale(0.95 1) translate(-180 0)">
+    <g data-layer="body" transform="translate(180 0) scale(1.09 1) translate(-180 0)">
       <g class="avatar-chest-motion">
-        <path d="M122 155C131 125 227 125 239 155C254 192 246 232 222 256C200 276 160 276 138 256C114 232 107 192 122 155Z" fill="url(#toffee-3-0-body)" stroke="#b66533" stroke-width="1.1"/>
+        <path d="M122 155C131 125 227 125 239 155C254 192 246 232 222 256C200 276 160 276 138 256C114 232 107 192 122 155Z" fill="url(#toffee-3-0-body)" stroke="#dea444" stroke-width="1.1"/>
         <g data-layer="plumage" clip-path="url(#toffee-3-0-body-clip)" opacity=".61">
           <g>
             <path transform="translate(147 161) rotate(-6.875)" d="M-9 3C-9-4-4-8 0-8S9-3 9 4C9 13 4 21 0 25C-5 21-9 11-9 3Z" fill="url(#toffee-3-0-feather)" stroke="#b95e32" stroke-opacity=".46" stroke-width=".75"/>
@@ -88,6 +88,17 @@
         </g>
       </g>
     </g>
+    <g data-layer="shell" clip-path="url(#toffee-3-0-body-clip)" transform="translate(180 0) scale(1.09 1) translate(-180 0)">
+      <g transform="translate(0 10)">
+        <path d="M109 202L127 214L140 197L155 212L173 198L191 215L209 199L227 212L252 195V277H109Z" fill="url(#toffee-3-0-ivory)" stroke="#b69976" stroke-width="1.4"/>
+        <path d="M140 198l7 23-8 10 8 9m61-40-7 19 5 8" stroke="#ac967e" opacity=".7" stroke-linecap="round"/>
+        <g fill="#af9473" opacity=".5">
+          <ellipse cx="154" cy="242" rx="2.1" ry="1.5"/>
+          <circle cx="160" cy="245" r="1"/>
+          <ellipse cx="210" cy="232" rx="2" ry="1.2"/>
+        </g>
+      </g>
+    </g>
     <g data-layer="wings">
       <g>
         <g class="avatar-wing-motion">
@@ -111,26 +122,10 @@
     <g transform="translate(0 8)">
       <g data-layer="face">
         <path d="M111 133C111 91 138 54 179 56C219 54 245 88 249 130C252 146 246 155 241 161L235 158L230 167L225 164L219 173L214 168L207 178L201 174L194 181L188 177L181 182L174 176L166 181L160 175L153 178L148 171L142 175L137 168L130 170L126 163L120 164C112 157 109 147 111 133Z" fill="url(#toffee-3-0-head)" stroke="#c69d77" stroke-width="1.1"/>
-        <path data-layer="crest" d="M153 66C141 57 146 46 159 41C173 36 188 39 198 44C180 43 176 49 174 55C183 48 196 47 206 51C194 53 189 59 186 64Z" fill="url(#toffee-3-0-ivory)"/>
-        <g data-layer="cheek-marks" fill="#bf7645">
-          <g transform="translate(131 146)">
-            <g opacity=".75">
-              <circle cx="-6" cy="-1" r="2.5"/>
-              <circle cx="0" cy="3" r="2"/>
-              <circle cx="6" cy="-2" r="2.2"/>
-            </g>
-          </g>
-          <g transform="translate(229 146)">
-            <g opacity=".75">
-              <circle cx="-6" cy="-1" r="2.5"/>
-              <circle cx="0" cy="3" r="2"/>
-              <circle cx="6" cy="-2" r="2.2"/>
-            </g>
-          </g>
-        </g>
+        <path data-layer="crest" d="M161 64Q151 50 158 44Q168 42 174 54Q174 40 182 39Q193 42 187 55Q200 46 205 55L193 64Z" fill="url(#toffee-3-0-ivory)"/>
         <g data-layer="eye" transform="translate(148 115)">
           <ellipse rx="23" ry="24" fill="#bc936b" opacity=".26"/>
-          <ellipse cx="1" cy="-1" rx="18" ry="20" fill="#fff9e6" stroke="#ddc09a" stroke-width="1"/>
+          <ellipse cx="1" cy="-1" rx="18" ry="21" fill="#fff9e6" stroke="#ddc09a" stroke-width="1"/>
           <ellipse cx="5" cy="2" rx="13" ry="16" fill="url(#toffee-3-0-eye)"/>
           <ellipse cx="6" cy="3" rx="8" ry="11" fill="#291b18"/>
           <circle cx="2" cy="-4" r="4" fill="#fffdf2"/>
@@ -138,17 +133,11 @@
         </g>
         <g data-layer="eye" transform="translate(211 113)">
           <ellipse rx="23" ry="24" fill="#bc936b" opacity=".26"/>
-          <ellipse cx="1" cy="-1" rx="18" ry="20" fill="#fff9e6" stroke="#ddc09a" stroke-width="1"/>
+          <ellipse cx="1" cy="-1" rx="18" ry="21" fill="#fff9e6" stroke="#ddc09a" stroke-width="1"/>
           <ellipse cx="-3" cy="2" rx="13" ry="16" fill="url(#toffee-3-0-eye)"/>
           <ellipse cx="-2" cy="3" rx="8" ry="11" fill="#291b18"/>
           <circle cx="-6" cy="-4" r="4" fill="#fffdf2"/>
           <circle cx="2" cy="9" r="1.75" fill="#ffe6b8"/>
-        </g>
-        <g data-layer="glasses">
-          <path d="M171 112Q180 105 188 111M123 113L111 108M237 110L247 105" stroke="url(#toffee-3-0-lens)" stroke-width="3.7" stroke-linecap="round"/>
-          <circle cx="148" cy="112" r="25" stroke="url(#toffee-3-0-lens)" stroke-width="3.1"/>
-          <circle cx="212" cy="110" r="25" stroke="url(#toffee-3-0-lens)" stroke-width="3.1"/>
-          <path d="M130 104Q133 97 140 96M195 101Q198 96 204 94" stroke="#fffaf0" stroke-opacity=".73" stroke-width="2.6" stroke-linecap="round"/>
         </g>
         <g data-layer="beak">
           <path d="M167 135Q180 124 193 134Q188 143 179 146Q171 143 167 135Z" fill="url(#toffee-3-0-beak)" stroke="#ba6735" stroke-width="1"/>

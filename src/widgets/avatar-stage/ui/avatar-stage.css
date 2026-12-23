@@ -148,7 +148,7 @@
 .growth-description strong { color: #36304e; font-weight: 800; }
 .chick-variants { margin: 14px 0 1px; border: 0; padding: 0; min-width: 0; }
 .chick-variants legend { margin: 0 0 7px; padding: 0; color: #36304e; font-size: 12px; font-weight: 800; }
-.chick-variant-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.chick-variant-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .chick-variant-grid button { display: grid; justify-items: center; gap: 4px; padding: 5px 2px 6px; border: 1px solid #e8e1f3; border-radius: 10px; background: #fff; font-size: 10px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
 .chick-variant-grid button:hover { border-color: #ae9de8; }
 .chick-variant-grid button[aria-pressed='true'] { border-color: var(--accent); background: #f3eeff; color: var(--accent-dark); }

@@ -1,5 +1,5 @@
 <script setup>
-import { Avatar, SceneDecor, characters } from '../../../entities/avatar'
+import { Avatar, SceneDecor, variantGroups, characters } from '../../../entities/avatar'
 import { Icon } from '../../../shared/ui/icon'
 const { context } = defineProps({ context: { type: Object, required: true } })
 const { state, stageLevel, character, displayOutfit, fittingVersions, demoLevel, avatarInteraction, isPreviewing, greetAvatar, selectDemoLevel, levels, stage, chickVariants, selectChickVariant } = context
@@ -36,14 +36,14 @@ const { state, stageLevel, character, displayOutfit, fittingVersions, demoLevel,
                   <div class="growth-description" aria-live="polite"><strong>{{ stage.name }}</strong><span>{{ stage.status }}</span></div>
                 </details>
                 <div class="variant-section">
-                  <fieldset class="chick-variants">
-                    <legend>Вариант птенца</legend>
+                  <fieldset v-for="group in variantGroups" :key="group.label" class="chick-variants">
+                    <legend>{{ group.label }}</legend>
                     <div class="chick-variant-grid">
-                      <button v-for="(design, variant) in chickVariants" :key="variant" type="button" :aria-pressed="state.variant === variant" @click="selectChickVariant(variant)">
-                        <span class="chick-variant-art" :style="{ backgroundColor: design.backdrop }">
+                      <button v-for="variant in group.keys" :key="variant" type="button" :aria-pressed="state.variant === variant" @click="selectChickVariant(variant)">
+                        <span class="chick-variant-art" :style="{ backgroundColor: chickVariants[variant].backdrop }">
                           <Avatar :variant="variant" :level="stageLevel" thumbnail/>
                         </span>
-                        <span>{{ design.name }}</span>
+                        <span>{{ chickVariants[variant].name }}</span>
                       </button>
                     </div>
                   </fieldset>

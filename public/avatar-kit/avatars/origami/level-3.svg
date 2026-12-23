@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="3" data-variant="origami">
+  <defs>
+    <radialGradient id="origami-3-0-shadow">
+      <stop stop-color="#752f29" stop-opacity=".42"/>
+      <stop offset=".56" stop-color="#9e4932" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a75037" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="origami-3-0-body" cx=".33" cy=".22" r=".81">
+      <stop offset="0" stop-color="#c9f2d6"/>
+      <stop offset="0.38" stop-color="#70c4bb"/>
+      <stop offset="0.76" stop-color="#419a9a"/>
+      <stop offset="1" stop-color="#25676e"/>
+    </radialGradient>
+    <radialGradient id="origami-3-0-head" cx=".35" cy=".24" r=".78">
+      <stop offset="0" stop-color="#fffef2"/>
+      <stop offset="0.52" stop-color="#fbefcf"/>
+      <stop offset="0.84" stop-color="#e3c69f"/>
+      <stop offset="1" stop-color="#b78961"/>
+    </radialGradient>
+    <linearGradient id="origami-3-0-feather" x2=".72" y2="1">
+      <stop offset="0" stop-color="#ffe8ad"/>
+      <stop offset="0.48" stop-color="#eebe74"/>
+      <stop offset="1" stop-color="#ca8b58"/>
+    </linearGradient>
+    <linearGradient id="origami-3-0-ivory" x2=".7" y2="1">
+      <stop stop-color="#fffef2"/>
+      <stop offset="1" stop-color="#e3c69f"/>
+    </linearGradient>
+    <radialGradient id="origami-3-0-eye" cx=".36" cy=".34" r=".64">
+      <stop offset="0" stop-color="#cf9553"/>
+      <stop offset="0.62" stop-color="#95502a"/>
+      <stop offset="1" stop-color="#49281c"/>
+    </radialGradient>
+    <linearGradient id="origami-3-0-beak" x2=".36" y2="1">
+      <stop stop-color="#ffd68a"/>
+      <stop offset=".48" stop-color="#ec8c36"/>
+      <stop offset="1" stop-color="#ad4a22"/>
+    </linearGradient>
+    <linearGradient id="origami-3-0-lens" x2=".28" y2="1">
+      <stop offset="0" stop-color="#d3a47e"/>
+      <stop offset="0.45" stop-color="#78492f"/>
+      <stop offset="0.73" stop-color="#9a5b39"/>
+      <stop offset="1" stop-color="#4a2c25"/>
+    </linearGradient>
+    <clipPath id="origami-3-0-body-clip">
+      <path d="M122 155C131 125 227 125 239 155C254 192 246 232 222 256C200 276 160 276 138 256C114 232 107 192 122 155Z"/>
+    </clipPath>
+  </defs>
+  <ellipse data-layer="shadow" cx="180" cy="279" rx="106.2" ry="15" fill="url(#origami-3-0-shadow)"/>
+  <g class="avatar-growth" transform="translate(180 278) scale(0.9) translate(-180 -278)">
+    <g data-layer="feet" fill="url(#origami-3-0-beak)" stroke="#a7552e" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M152 245Q162 246 166 254L164 269Q178 270 179 275Q176 279 163 275Q164 280 159 280L151 275L142 278Q133 276 142 272L152 268Z"/>
+      <path d="M194 254Q199 247 207 246L209 269Q225 273 221 277Q217 279 210 275L203 280Q198 281 198 275Q185 280 183 275Q184 271 196 269Z"/>
+    </g>
+    <g data-layer="showcase">
+      <g class="avatar-chest-motion" data-layer="body">
+        <path d="M110 155 176 129 242 158 228 228 182 267 129 235Z" fill="url(#origami-3-0-body)"/>
+        <path d="m110 155 72 112-53-32Z" fill="#459895"/>
+        <path d="m110 155 82 39-10 73Z" fill="#a6ddc6"/>
+        <path d="m242 158-50 36-10 73 46-39Z" fill="#62b6ac"/>
+        <path d="M145 188l28 13 12-9" stroke="#e3f6d9" stroke-width="1.4"/>
+        <path d="M152 193l28 13 12-9" stroke="#e3f6d9" stroke-width="1.4"/>
+      </g>
+      <g data-layer="wings">
+        <g>
+          <g transform="translate(127 175) rotate(16) scale(1)">
+            <g class="avatar-wing-motion">
+              <path d="M3-5-38 14-53 63-9 40 9 4Z" fill="#e4ac6c"/>
+              <path d="m3-5-56 68 15-49Z" fill="#ffe4a8"/>
+              <path d="m3-5-12 45-44 23Z" fill="#c98758"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(360 0) scale(-1 1)">
+          <g transform="translate(127 175) rotate(16) scale(1)">
+            <g class="avatar-wing-motion">
+              <path d="M3-5-38 14-53 63-9 40 9 4Z" fill="#e4ac6c"/>
+              <path d="m3-5-56 68 15-49Z" fill="#ffe4a8"/>
+              <path d="m3-5-12 45-44 23Z" fill="#c98758"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 8)" data-layer="face">
+        <path d="M105 131 127 78 182 56 228 73 248 128 215 160 155 166Z" fill="#bce9d0"/>
+        <path d="m105 131 22-53 55-22-34 67Z" fill="#e6f3cb"/>
+        <path d="m148 123 34-67 46 17-30 51Z" fill="#ceeace"/>
+        <path d="m148 123 50 1 17 36-60 6Z" fill="#a6dbc6"/>
+        <path d="m228 73 20 55-33 32-17-36Z" fill="#86c9b5"/>
+        <path d="m149 73 4-34 30 18-19 14Z" fill="#75bbaa"/>
+        <path d="m153 39 11 32 19-14Z" fill="#a6daca"/>
+        <path d="m166 133 29-2-13 17Z" fill="#cb8954"/>
+        <path d="m166 133 14-7 15 5Z" fill="#f6be74"/>
+        <g transform="translate(149 114)" data-layer="eye">
+          <ellipse rx="11" ry="13" fill="#fff6e4"/>
+          <ellipse cx="1" cy="1" rx="8.3" ry="10" fill="#39323e"/>
+          <circle cx="-1.5" cy="-3.2" r="3" fill="white"/>
+        </g>
+        <g transform="translate(211 114)" data-layer="eye">
+          <ellipse rx="11" ry="13" fill="#fff6e4"/>
+          <ellipse cx="1" cy="1" rx="8.3" ry="10" fill="#39323e"/>
+          <circle cx="-1.5" cy="-3.2" r="3" fill="white"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 8)"/>
+  </g>
+</svg>

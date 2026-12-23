@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
 import { useTimeoutFn } from '@vueuse/core'
-import { Avatar, SceneDecor, defaultCharacter, levels, chickVariants } from '../../../entities/avatar'
+import { Avatar, SceneDecor, defaultCharacter, levels, chickVariants, variantGroups } from '../../../entities/avatar'
 import { items, slots } from '../../../entities/item'
 import { useProgress } from '../../../features/avatar-progress'
 import { Icon } from '../../../shared/ui/icon'
@@ -21,7 +21,7 @@ let interactionCount = 0
 const dialog = ref(null)
 const modal = ref(null)
 const profileName = 'Алекс Соколов'
-const profileAvatarVariants = Object.keys(chickVariants)
+
 const notice = ref('')
 const { start: startNoticeTimer, stop: stopNoticeTimer } = useTimeoutFn(() => { notice.value = '' }, 4200, { immediate: false })
 
@@ -186,8 +186,9 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
 
         <template v-if="modal.kind === 'avatar-picker'">
           <p class="avatar-picker-description">Выберите аватар для вашего профиля.</p>
-          <div class="avatar-picker-grid" aria-label="Варианты аватара">
-            <button v-for="variant in profileAvatarVariants" :key="variant" class="avatar-picker-option" type="button" :aria-label="`Выбрать аватар: ${chickVariants[variant].name}`" :aria-pressed="state.portrait === 'character' && state.variant === variant" @click="selectProfileAvatar(variant)">
+          <section v-for="group in variantGroups" :key="group.label"><h3>{{ group.label }}</h3>
+          <div class="avatar-picker-grid" :aria-label="group.label">
+            <button v-for="variant in group.keys" :key="variant" class="avatar-picker-option" type="button" :aria-label="`Выбрать аватар: ${chickVariants[variant].name}`" :aria-pressed="state.portrait === 'character' && state.variant === variant" @click="selectProfileAvatar(variant)">
               <span class="avatar-picker-portrait" :style="{ backgroundColor: chickVariants[variant].backdrop }">
                 <Avatar :level="form" :outfit="outfit" :variant="variant" thumbnail/>
               </span>
@@ -195,6 +196,7 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
               <span v-if="state.portrait === 'character' && state.variant === variant" class="avatar-picker-selected"><Icon name="check" :size="15"/> Выбран</span>
             </button>
           </div>
+          </section>
           <button class="text-button avatar-picker-settings" type="button" @click="modal = { kind: 'settings', title: 'Настройки аватара' }">Настройки аватара</button>
         </template>
 

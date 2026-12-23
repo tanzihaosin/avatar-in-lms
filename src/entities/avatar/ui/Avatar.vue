@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, useId, watch } from 'vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
+import ShowcaseBird from './ShowcaseBird.vue'
 import Accessory from './Accessory.vue'
 import { chickVariants, defaultChickVariant } from '../model/chickVariants'
 
@@ -65,6 +66,10 @@ const flying = computed(() => formIndex.value === forms.length - 1)
 const growth = computed(() => `translate(180 278) scale(${form.value.scale}) translate(-180 -278)`)
 const bodyWidth = computed(() => `translate(180 0) scale(${design.value.width} 1) translate(-180 0)`)
 
+const headPose = computed(() => {
+  const lift = `translate(0 ${form.value.headY})`
+  return design.value.tilt ? `${lift} rotate(${design.value.tilt} 180 157)` : lift
+})
 const featherRows = [
   [147, 167, 188, 207],
   [133, 152, 173, 194, 214, 229],
@@ -124,9 +129,11 @@ const headwear = {
         <path d="M194 254Q199 247 207 246L209 269Q225 273 221 277Q217 279 210 275L203 280Q198 281 198 275Q185 280 183 275Q184 271 196 269Z"/>
       </g>
 
-      <g v-if="!layerOnly" data-layer="body" :transform="bodyWidth">
+      <ShowcaseBird v-if="!layerOnly && design.showcase" :variant="variant" :stage="formIndex" :head-y="form.headY" :paint="paint"/>
+      <g v-if="!layerOnly && !design.showcase" data-layer="body" :transform="bodyWidth">
         <g class="avatar-chest-motion">
           <path :d="form.body" :fill="paint('body')" :stroke="design.body[2]" stroke-width="1.1"/>
+          <path v-if="variant === 'peach'" d="M159 216q3 7 8 8q4-2 5-7m7 0q3 6 7 7q4-1 6-8m-25 13q3 6 7 7q4-1 6-6" stroke="#ffe8b3" stroke-width="1.7" stroke-linecap="round"/>
           <g v-if="form.rows" data-layer="plumage" :clip-path="paint('body-clip')" opacity=".61">
             <g v-for="(row, rowIndex) in featherRows.slice(0, form.rows)" :key="rowIndex">
               <path v-for="x in row" :key="x" :transform="`translate(${x} ${161 + rowIndex * 17}) rotate(${(x - 180) / 4.8})`"
@@ -136,7 +143,21 @@ const headwear = {
         </g>
       </g>
 
-      <g v-if="!layerOnly && (formIndex > 0 || reaction === 'back')" data-layer="wings" :data-starter-wings="formIndex === 0 ? '' : undefined">
+      <g v-if="!layerOnly && variant === 'toffee'" data-layer="shell" :clip-path="paint('body-clip')" :transform="bodyWidth">
+        <g :transform="`translate(0 ${formIndex * 5})`">
+          <path d="M109 202L127 214L140 197L155 212L173 198L191 215L209 199L227 212L252 195V277H109Z" :fill="paint('ivory')" stroke="#b69976" stroke-width="1.4"/>
+          <path d="M140 198l7 23-8 10 8 9m61-40-7 19 5 8" stroke="#ac967e" opacity=".7" stroke-linecap="round"/>
+          <g fill="#af9473" opacity=".5"><ellipse cx="154" cy="242" rx="2.1" ry="1.5"/><circle cx="160" cy="245" r="1"/><ellipse cx="210" cy="232" rx="2" ry="1.2"/></g>
+        </g>
+      </g>
+      <g v-if="!layerOnly && variant === 'peach' && !flying" data-layer="curious-wings" :transform="`translate(0 ${-formIndex * 5})`">
+        <g class="avatar-wing-motion" :fill="paint('feather')" stroke="#ba713d" stroke-width="1.15" stroke-linejoin="round">
+          <path d="M131 185C113 183 102 199 105 214Q107 229 122 241Q124 235 122 229L129 235Q136 210 139 197Z"/>
+          <path d="M224 195Q243 188 252 176Q261 157 266 160Q271 166 262 182Q276 167 279 172Q281 179 268 194Q279 187 280 193Q272 212 249 220Q230 224 223 210Z"/>
+          <path d="M110 208Q113 220 119 226M244 205Q256 200 265 188M240 202Q248 196 253 189" fill="none" stroke-opacity=".55" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g v-if="!layerOnly && !design.showcase && (variant !== 'peach' || flying) && (formIndex > 0 || reaction === 'back')" data-layer="wings" :data-starter-wings="formIndex === 0 ? '' : undefined">
         <g v-for="side in [1, -1]" :key="side" :transform="side === 1 ? undefined : 'translate(360 0) scale(-1 1)'">
           <g v-if="flying" class="avatar-wing-motion">
             <path d="M124 143C98 130 71 139 49 164C38 177 29 190 24 202C39 199 49 194 58 185C47 206 40 224 43 233C62 229 73 211 79 201C70 225 70 241 74 248C96 239 106 213 118 196C133 182 141 155 124 143Z" :fill="paint('feather')" stroke="#c6763b" stroke-width="1.5"/>
@@ -154,16 +175,16 @@ const headwear = {
         </g>
       </g>
 
-      <g v-if="!layerOnly || outfit.face || outfit.neck" :data-reacting-head="animateOutfit ? '' : undefined" :transform="`translate(0 ${form.headY})`">
-        <g v-if="!layerOnly" data-layer="face">
+      <g v-if="!layerOnly || outfit.face || outfit.neck" :data-reacting-head="animateOutfit ? '' : undefined" :transform="headPose">
+        <g v-if="!layerOnly && !design.showcase" data-layer="face">
           <path d="M111 133C111 91 138 54 179 56C219 54 245 88 249 130C252 146 246 155 241 161L235 158L230 167L225 164L219 173L214 168L207 178L201 174L194 181L188 177L181 182L174 176L166 181L160 175L153 178L148 171L142 175L137 168L130 170L126 163L120 164C112 157 109 147 111 133Z" :fill="paint('head')" stroke="#c69d77" stroke-width="1.1"/>
           <path v-if="formIndex === 0 && variant === 'classic'" data-layer="crest" d="M174 63Q176 56 182 53L180 62Q184 56 189 57L186 64Z" :fill="paint('ivory')"/>
-          <path v-else data-layer="crest" :d="design.crest" :fill="paint('ivory')" :transform="formIndex === 0 ? 'translate(180 63) scale(.58) translate(-180 -63)' : undefined"/>
+          <path v-else data-layer="crest" :d="design.crest" :fill="paint('ivory')" :transform="formIndex === 0 && variant !== 'peach' ? 'translate(180 63) scale(.58) translate(-180 -63)' : undefined"/>
           <g v-if="formIndex >= 3" data-layer="ruff" :fill="paint('ivory')" opacity=".85">
             <path v-for="(x, index) in [124, 137, 151, 165, 180, 195, 209, 223, 235]" :key="x"
               :transform="`translate(${x} ${149 + (4 - Math.abs(index - 4)) * 3}) rotate(${(x - 180) / -3})`" d="M-7-4Q0-10 7-4C8 3 3 13 0 15C-4 13-8 4-7-4Z"/>
           </g>
-          <g v-if="variant !== 'classic'" data-layer="cheek-marks" :fill="design.cheeks">
+          <g v-if="variant === 'cloud' || variant === 'spark'" data-layer="cheek-marks" :fill="design.cheeks">
             <template v-for="x in [131, 229]" :key="x">
               <g :transform="`translate(${x} 146)`">
                 <ellipse v-if="variant === 'peach'" rx="13" ry="6" opacity=".65"/>
@@ -173,15 +194,28 @@ const headwear = {
             </template>
           </g>
           <g v-for="(x, index) in [148, 211]" :key="x" data-layer="eye" :transform="`translate(${x} ${index ? 113 : 115})`">
+            <g v-if="variant === 'cloud'" stroke-linecap="round">
+              <path d="M-18 1Q-3 14 16-2" stroke="#67516b" stroke-width="3.5"/>
+              <path d="M-15 4l-4 2m8-1-2 4" stroke="#67516b" stroke-width="1.5"/>
+            </g>
+            <template v-else>
             <ellipse rx="23" ry="24" fill="#bc936b" opacity=".26"/>
             <ellipse cx="1" cy="-1" rx="18" :ry="design.eyeHeight" fill="#fff9e6" stroke="#ddc09a" stroke-width="1"/>
             <ellipse :cx="index ? -3 : 5" cy="2" rx="13" ry="16" :fill="paint('eye')"/>
             <ellipse :cx="index ? -2 : 6" cy="3" rx="8" ry="11" fill="#291b18"/>
             <circle :cx="index ? -6 : 2" cy="-4" r="4" fill="#fffdf2"/>
             <circle :cx="index ? 2 : 10" cy="9" r="1.75" fill="#ffe6b8"/>
+            </template>
           </g>
           <Transition name="fitting" :css="animateOutfit">
-            <g v-if="!outfit.face" data-layer="glasses">
+                        <g v-if="!outfit.face && variant === 'spark'" data-layer="goggles">
+              <path d="M109 109l14 2m49 0q8-6 15 0m51-2 13-3" stroke="#604235" stroke-width="8"/>
+              <g v-for="x in [148, 212]" :key="x">
+                <rect :x="x-25" y="91" width="50" height="42" rx="15" fill="#a8e1eb" fill-opacity=".19" stroke="#674837" stroke-width="5"/>
+                <path :d="`M${x-17} 102q2-5 10-5`" stroke="#fff" stroke-opacity=".83" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g v-else-if="!outfit.face && (variant === 'classic' || variant === 'peach')" data-layer="glasses">
               <path d="M171 112Q180 105 188 111M123 113L111 108M237 110L247 105" :stroke="paint('lens')" stroke-width="3.7" stroke-linecap="round"/>
               <circle cx="148" cy="112" r="25" :stroke="paint('lens')" stroke-width="3.1"/>
               <circle cx="212" cy="110" r="25" :stroke="paint('lens')" stroke-width="3.1"/>
@@ -211,7 +245,7 @@ const headwear = {
         </g>
       </Transition>
       <Transition name="fitting" :css="animateOutfit">
-        <g v-if="outfit.head" :key="fittingKey('head')" data-layer="headwear" :transform="`translate(0 ${form.headY}) ${headwear[outfit.head]}`">
+        <g v-if="outfit.head" :key="fittingKey('head')" data-layer="headwear" :transform="`${headPose} ${headwear[outfit.head]}`">
           <Accessory :item="outfit.head" worn/>
         </g>
       </Transition>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="3" data-variant="fern">
+  <defs>
+    <radialGradient id="fern-3-0-shadow">
+      <stop stop-color="#752f29" stop-opacity=".42"/>
+      <stop offset=".56" stop-color="#9e4932" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a75037" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fern-3-0-body" cx=".33" cy=".22" r=".81">
+      <stop offset="0" stop-color="#eef3b6"/>
+      <stop offset="0.38" stop-color="#c1d575"/>
+      <stop offset="0.76" stop-color="#82ae6c"/>
+      <stop offset="1" stop-color="#4a8067"/>
+    </radialGradient>
+    <radialGradient id="fern-3-0-head" cx=".35" cy=".24" r=".78">
+      <stop offset="0" stop-color="#fffef2"/>
+      <stop offset="0.52" stop-color="#fbefcf"/>
+      <stop offset="0.84" stop-color="#e3c69f"/>
+      <stop offset="1" stop-color="#b78961"/>
+    </radialGradient>
+    <linearGradient id="fern-3-0-feather" x2=".72" y2="1">
+      <stop offset="0" stop-color="#d8ea95"/>
+      <stop offset="0.48" stop-color="#97c475"/>
+      <stop offset="1" stop-color="#588f6d"/>
+    </linearGradient>
+    <linearGradient id="fern-3-0-ivory" x2=".7" y2="1">
+      <stop stop-color="#fffef2"/>
+      <stop offset="1" stop-color="#e3c69f"/>
+    </linearGradient>
+    <radialGradient id="fern-3-0-eye" cx=".36" cy=".34" r=".64">
+      <stop offset="0" stop-color="#cf9553"/>
+      <stop offset="0.62" stop-color="#95502a"/>
+      <stop offset="1" stop-color="#49281c"/>
+    </radialGradient>
+    <linearGradient id="fern-3-0-beak" x2=".36" y2="1">
+      <stop stop-color="#ffd68a"/>
+      <stop offset=".48" stop-color="#ec8c36"/>
+      <stop offset="1" stop-color="#ad4a22"/>
+    </linearGradient>
+    <linearGradient id="fern-3-0-lens" x2=".28" y2="1">
+      <stop offset="0" stop-color="#d3a47e"/>
+      <stop offset="0.45" stop-color="#78492f"/>
+      <stop offset="0.73" stop-color="#9a5b39"/>
+      <stop offset="1" stop-color="#4a2c25"/>
+    </linearGradient>
+    <clipPath id="fern-3-0-body-clip">
+      <path d="M122 155C131 125 227 125 239 155C254 192 246 232 222 256C200 276 160 276 138 256C114 232 107 192 122 155Z"/>
+    </clipPath>
+  </defs>
+  <ellipse data-layer="shadow" cx="180" cy="279" rx="106.2" ry="15" fill="url(#fern-3-0-shadow)"/>
+  <g class="avatar-growth" transform="translate(180 278) scale(0.9) translate(-180 -278)">
+    <g data-layer="feet" fill="url(#fern-3-0-beak)" stroke="#a7552e" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M152 245Q162 246 166 254L164 269Q178 270 179 275Q176 279 163 275Q164 280 159 280L151 275L142 278Q133 276 142 272L152 268Z"/>
+      <path d="M194 254Q199 247 207 246L209 269Q225 273 221 277Q217 279 210 275L203 280Q198 281 198 275Q185 280 183 275Q184 271 196 269Z"/>
+    </g>
+    <g data-layer="showcase">
+      <g class="avatar-chest-motion" data-layer="body">
+        <path d="M126 145Q174 114 224 142C256 176 253 233 214 258Q178 280 143 255C110 232 104 177 126 145Z" fill="url(#fern-3-0-body)"/>
+        <g stroke="#548263" stroke-linecap="round">
+          <path d="M177 252q11-27 3-63" stroke-width="2"/>
+          <g transform="translate(181.6829419696158 243)">
+            <path transform="" d="M0 0q-14 1-20-14Q-5-15 0 0Z" fill="#eceda6" stroke-width=".9"/>
+          </g>
+          <g transform="translate(181.81859485365138 236)">
+            <path transform="scale(-1 1)" d="M0 0q-14 1-20-14Q-5-15 0 0Z" fill="#eceda6" stroke-width=".9"/>
+          </g>
+          <g transform="translate(180.28224001611974 229)">
+            <path transform="" d="M0 0q-14 1-20-14Q-5-15 0 0Z" fill="#eceda6" stroke-width=".9"/>
+          </g>
+          <g transform="translate(178.48639500938415 222)">
+            <path transform="scale(-1 1)" d="M0 0q-14 1-20-14Q-5-15 0 0Z" fill="#eceda6" stroke-width=".9"/>
+          </g>
+        </g>
+      </g>
+      <g data-layer="wings">
+        <g>
+          <g transform="translate(127 175) rotate(16) scale(1)">
+            <g class="avatar-wing-motion">
+              <path d="M6-3Q-27-8-39 54Q-1 49 8 11Z" fill="url(#fern-3-0-feather)" stroke="#598c60"/>
+              <path d="M2 4-34 48m17-22-1-12m-6 23 14-5" stroke="#e4edac" stroke-width="1.7"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(360 0) scale(-1 1)">
+          <g transform="translate(127 175) rotate(16) scale(1)">
+            <g class="avatar-wing-motion">
+              <path d="M6-3Q-27-8-39 54Q-1 49 8 11Z" fill="url(#fern-3-0-feather)" stroke="#598c60"/>
+              <path d="M2 4-34 48m17-22-1-12m-6 23 14-5" stroke="#e4edac" stroke-width="1.7"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 8)" data-layer="face">
+        <path d="M111 129Q105 83 149 65Q183 49 218 72Q247 87 249 130L239 144 240 151 225 150Q214 166 190 170L180 175Q146 172 132 155L119 155 120 146Z" fill="url(#fern-3-0-body)"/>
+        <path d="M180 66Q143 63 133 35Q164 34 180 66Z" fill="#8eb673"/>
+        <path d="M174 70Q174 39 211 30Q208 59 174 70Z" fill="#5d9972"/>
+        <path d="m175 66 29-29m-30 26-33-23" stroke="#d9e5a2" stroke-width="1.8"/>
+        <path d="M166 137Q178 127 192 135Q182 150 177 147Z" fill="#cb9459"/>
+        <g fill="#f2cf95">
+          <ellipse cx="129" cy="137" rx="7" ry="4"/>
+          <ellipse cx="231" cy="137" rx="7" ry="4"/>
+        </g>
+        <g transform="translate(149 114)" data-layer="eye">
+          <ellipse rx="11" ry="13" fill="#fff6e4"/>
+          <ellipse cx="1" cy="1" rx="8.3" ry="10" fill="#39323e"/>
+          <circle cx="-1.5" cy="-3.2" r="3" fill="white"/>
+        </g>
+        <g transform="translate(211 114)" data-layer="eye">
+          <ellipse rx="11" ry="13" fill="#fff6e4"/>
+          <ellipse cx="1" cy="1" rx="8.3" ry="10" fill="#39323e"/>
+          <circle cx="-1.5" cy="-3.2" r="3" fill="white"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 8)"/>
+  </g>
+</svg>

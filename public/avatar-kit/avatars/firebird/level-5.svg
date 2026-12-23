@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="avatar-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true" data-form="5" data-variant="firebird">
+  <defs>
+    <radialGradient id="firebird-5-0-shadow">
+      <stop stop-color="#752f29" stop-opacity=".42"/>
+      <stop offset=".56" stop-color="#9e4932" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a75037" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="firebird-5-0-body" cx=".33" cy=".22" r=".81">
+      <stop offset="0" stop-color="#fff2a0"/>
+      <stop offset="0.38" stop-color="#ffae53"/>
+      <stop offset="0.76" stop-color="#e05c46"/>
+      <stop offset="1" stop-color="#a9384e"/>
+    </radialGradient>
+    <radialGradient id="firebird-5-0-head" cx=".35" cy=".24" r=".78">
+      <stop offset="0" stop-color="#fffef2"/>
+      <stop offset="0.52" stop-color="#fbefcf"/>
+      <stop offset="0.84" stop-color="#e3c69f"/>
+      <stop offset="1" stop-color="#b78961"/>
+    </radialGradient>
+    <linearGradient id="firebird-5-0-feather" x2=".72" y2="1">
+      <stop offset="0" stop-color="#fff194"/>
+      <stop offset="0.48" stop-color="#ff9c45"/>
+      <stop offset="1" stop-color="#d34d4b"/>
+    </linearGradient>
+    <linearGradient id="firebird-5-0-ivory" x2=".7" y2="1">
+      <stop stop-color="#fffef2"/>
+      <stop offset="1" stop-color="#e3c69f"/>
+    </linearGradient>
+    <radialGradient id="firebird-5-0-eye" cx=".36" cy=".34" r=".64">
+      <stop offset="0" stop-color="#cf9553"/>
+      <stop offset="0.62" stop-color="#95502a"/>
+      <stop offset="1" stop-color="#49281c"/>
+    </radialGradient>
+    <linearGradient id="firebird-5-0-beak" x2=".36" y2="1">
+      <stop stop-color="#ffd68a"/>
+      <stop offset=".48" stop-color="#ec8c36"/>
+      <stop offset="1" stop-color="#ad4a22"/>
+    </linearGradient>
+    <linearGradient id="firebird-5-0-lens" x2=".28" y2="1">
+      <stop offset="0" stop-color="#d3a47e"/>
+      <stop offset="0.45" stop-color="#78492f"/>
+      <stop offset="0.73" stop-color="#9a5b39"/>
+      <stop offset="1" stop-color="#4a2c25"/>
+    </linearGradient>
+    <clipPath id="firebird-5-0-body-clip">
+      <path d="M124 142C139 113 220 113 236 142C251 166 254 225 226 252C202 277 158 277 134 252C106 225 109 166 124 142Z"/>
+    </clipPath>
+  </defs>
+  <ellipse data-layer="shadow" cx="180" cy="279" rx="114.46" ry="15" fill="url(#firebird-5-0-shadow)"/>
+  <g class="avatar-growth" transform="translate(180 278) scale(0.97) translate(-180 -278)">
+    <g data-layer="feet" fill="url(#firebird-5-0-beak)" stroke="#a7552e" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M152 245Q162 246 166 254L164 269Q178 270 179 275Q176 279 163 275Q164 280 159 280L151 275L142 278Q133 276 142 272L152 268Z"/>
+      <path d="M194 254Q199 247 207 246L209 269Q225 273 221 277Q217 279 210 275L203 280Q198 281 198 275Q185 280 183 275Q184 271 196 269Z"/>
+    </g>
+    <g data-layer="showcase">
+      <g class="avatar-chest-motion" data-layer="body">
+        <path d="M126 145Q174 114 224 142C256 176 253 233 214 258Q178 280 143 255C110 232 104 177 126 145Z" fill="url(#firebird-5-0-body)"/>
+        <g fill="#ffe79c">
+          <path d="M180 255Q151 240 157 216Q164 227 172 227Q166 207 182 190Q178 213 190 220Q198 215 201 202Q215 236 180 255Z"/>
+          <path d="M180 248Q167 238 175 222Q177 229 182 231L189 222Q194 239 180 248Z" fill="#fff7d2"/>
+        </g>
+      </g>
+      <g data-layer="wings">
+        <g>
+          <g transform="translate(127 175) rotate(78) scale(1.38)">
+            <g class="avatar-wing-motion">
+              <path d="M4-5Q-19-9-26 12Q-29 27-49 28Q-42 40-29 34Q-33 47-46 53Q-33 60-20 47Q-24 60-31 67Q-5 63 3 34Q13 8 4-5Z" fill="url(#firebird-5-0-feather)"/>
+              <path d="M0 3Q-7 24-22 35Q-12 34-6 29Q-11 47-21 54Q0 42 3 24Z" fill="#ffe590"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(360 0) scale(-1 1)">
+          <g transform="translate(127 175) rotate(78) scale(1.38)">
+            <g class="avatar-wing-motion">
+              <path d="M4-5Q-19-9-26 12Q-29 27-49 28Q-42 40-29 34Q-33 47-46 53Q-33 60-20 47Q-24 60-31 67Q-5 63 3 34Q13 8 4-5Z" fill="url(#firebird-5-0-feather)"/>
+              <path d="M0 3Q-7 24-22 35Q-12 34-6 29Q-11 47-21 54Q0 42 3 24Z" fill="#ffe590"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 -4)" data-layer="face">
+        <path d="M113 143Q101 123 118 99Q112 105 105 105Q112 81 139 68Q158 57 157 37Q168 43 168 58Q190 43 185 26Q209 41 197 62Q211 59 222 45Q225 65 216 74Q250 82 247 111L254 106Q253 140 226 158Q203 173 180 177Q142 170 113 143Z" fill="url(#firebird-5-0-body)"/>
+        <path d="M121 103Q146 78 165 78Q172 74 180 60Q181 80 173 92Q154 100 150 120Q140 109 121 103Z" fill="#ffdc79"/>
+        <path d="M236 103Q216 85 195 84Q205 92 210 110Z" fill="#ffcd67"/>
+        <path d="M166 137Q178 126 194 135Q190 144 178 149Z" fill="#92514a"/>
+        <path d="M167 135q14-9 26 0l-16 4Z" fill="#ffca72"/>
+        <g transform="translate(149 114)" data-layer="eye">
+          <ellipse rx="11" ry="13" fill="#fff6e4"/>
+          <ellipse cx="1" cy="1" rx="8.3" ry="10" fill="#39323e"/>
+          <circle cx="-1.5" cy="-3.2" r="3" fill="white"/>
+        </g>
+        <g transform="translate(211 114)" data-layer="eye">
+          <ellipse rx="11" ry="13" fill="#fff6e4"/>
+          <ellipse cx="1" cy="1" rx="8.3" ry="10" fill="#39323e"/>
+          <circle cx="-1.5" cy="-3.2" r="3" fill="white"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 -4)"/>
+  </g>
+</svg>
