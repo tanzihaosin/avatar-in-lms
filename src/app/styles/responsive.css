@@ -10,7 +10,7 @@
 
 
 
-.text-button { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; background: transparent; border: 0; color: var(--accent); font-size: 11px; font-weight: 800; }
+.text-button { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; background: transparent; border: 0; color: var(--accent); font-size: 11px; font-weight: 600; }
 .text-button:hover { text-decoration: underline; }
 
 
@@ -22,11 +22,11 @@
 .modal::backdrop { background: #21193677; backdrop-filter: blur(3px); }
 .modal-content { padding: 20px; }
 .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.modal-top h2 { font-size: 22px; letter-spacing: -.035em; font-weight: 800; }
+.modal-top h2 { font-size: 22px; letter-spacing: -.035em; font-weight: 600; }
 .modal p { font-size: 13px; color: var(--muted); }
 .icon-button { display: grid; place-items: center; border: 0; background: transparent; color: #655c79; width: 29px; height: 29px; flex-shrink: 0; border-radius: 7px; }
 .icon-button:hover { background: #eae3fa; color: #3e2b77; }
-.primary, .secondary { border: 1px solid transparent; background: var(--accent); color: white; border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 800; }
+.primary, .secondary { border: 1px solid transparent; background: var(--accent); color: white; border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 600; }
 .primary:hover:not(:disabled) { background: var(--accent-dark); }
 .primary.small { padding: 4px 8px; font-size: 11px; }
 .secondary { background: #f2edff; color: var(--accent); border-color: #ebe3fa; }
@@ -36,10 +36,10 @@
 .history-list li { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-block: 9px; gap: 10px; font-size: 13px; }
 .history-list li div { display: grid; gap: 2px; }
 .history-list small { color: var(--muted); }
-.history-list li > span { color: #277b62; white-space: nowrap; font-weight: 800; }
+.history-list li > span { color: #277b62; white-space: nowrap; font-weight: 600; }
 .history-list li > span.debit { color: #855220; }
 fieldset { border: 1px solid var(--line); border-radius: 9px; margin: 0 0 12px; padding: 6px 10px 9px; }
-legend { font-weight: 800; padding: 0 5px; }
+legend { font-weight: 600; padding: 0 5px; }
 fieldset label { display: flex; gap: 7px; align-items: baseline; font-size: 13px; padding: 5px 0; cursor: pointer; }
 input[type='radio'] { accent-color: var(--accent); }
 
@@ -49,7 +49,7 @@ input[type='radio'] { accent-color: var(--accent); }
 
 
 .toast-region { position: fixed; right: 18px; bottom: 18px; z-index: 5; }
-.toast { display: flex; align-items: center; gap: 8px; color: #fff; background: #2d2550; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 750; box-shadow: 0 5px 24px #21183f44; }
+.toast { display: flex; align-items: center; gap: 8px; color: #fff; background: #2d2550; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 5px 24px #21183f44; }
 .toast svg { color: #b5e4cd; }
 .toast-enter-active, .toast-leave-active { transition: opacity .2s, transform .2s; }
 .toast-enter-from, .toast-leave-to { opacity: 0; transform: translateY(8px); }
@@ -143,8 +143,8 @@ input[type='radio'] { accent-color: var(--accent); }
   .profile-tabs::-webkit-scrollbar { display: none; }
 }
 .design-switch { display: grid; gap: 6px; margin: 20px auto 0; text-align: left; }
-.design-switch > span { color: var(--muted); font-size: 12px; font-weight: 750; }
-.design-switch a { display: flex; align-items: center; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; color: #514965; background: #fff; font-size: 12px; font-weight: 750; text-decoration: none; }
+.design-switch > span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.design-switch a { display: flex; align-items: center; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; color: #514965; background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
 .design-switch a:hover { border-color: var(--accent); }
 .design-switch a[aria-current='page'] { border-color: var(--accent); color: var(--accent); background: #eeeeff; }
 @media (max-width: 800px) { .design-switch { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; margin-top: 12px; } .design-switch > span { grid-column: 1 / -1; } .design-switch a { justify-content: center; min-height: 42px; padding: 6px; text-align: center; } }
