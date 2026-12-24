@@ -155,3 +155,7 @@
 .chick-variant-art { width: min(100%, 64px); aspect-ratio: 1; border-radius: 50%; display: grid; align-items: center; }
 .chick-variant-art .avatar-svg { width: 100%; }
 
+/* The Plume artwork already contains its own background. */
+.stage { background: #fff; }
+.stage:not(:has(.scene-background))::before { display: none; }
+.character-art > .avatar-svg { width: 100%; animation: none; }

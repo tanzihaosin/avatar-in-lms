@@ -1,6 +1,7 @@
 <script setup>
 import { Avatar, SceneDecor, Accessory } from '../../../entities/avatar'
 import { Icon } from '../../../shared/ui/icon'
+const assetBase = import.meta.env.BASE_URL
 const { context } = defineProps({ context: { type: Object, required: true } })
 const { state, outfit, stageLevel, displayOutfit, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, shortage, money, coins, toggleWear, buy, showFitting } = context
 </script>
@@ -25,7 +26,7 @@ const { state, outfit, stageLevel, displayOutfit, wardrobe, selectWardrobe, sele
                 <div v-else class="item-grid">
                   <button v-for="item in merchandise" :key="item.id" class="item-card" type="button" :aria-pressed="preview?.id === item.id" @click="preview = preview?.id === item.id ? null : item">
                     <span class="item-art" :class="item.shade">
-                      <svg viewBox="0 0 100 100" aria-hidden="true"><Accessory :item="item.id"/></svg>
+                      <img :src="`${assetBase}plume/thumbnails/${item.id}.svg`" alt="">
                       <span v-if="owns(item.id)" class="item-marker owned" title="В коллекции"><Icon name="check" :size="13"/></span>
                     </span>
                     <strong>{{ item.name }}</strong>
@@ -35,7 +36,7 @@ const { state, outfit, stageLevel, displayOutfit, wardrobe, selectWardrobe, sele
                   </button>
                 </div>
                 <div v-if="preview" class="preview-actions">
-                  <div class="preview-avatar" aria-hidden="true"><SceneDecor :outfit="displayOutfit"/><Avatar :level="stageLevel" :outfit="displayOutfit" :variant="state.variant"/></div>
+                  <div class="preview-avatar" aria-hidden="true"><Avatar :level="stageLevel" :outfit="displayOutfit" :variant="state.variant"/></div>
                   <div class="preview-content">
                   <div class="preview-title"><strong>{{ preview.name }}</strong><button type="button" class="icon-button" aria-label="Закрыть примерку" @click="preview = null"><Icon name="close" :size="18"/></button></div>
                   <div class="preview-controls">

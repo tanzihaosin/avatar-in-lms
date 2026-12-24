@@ -39,3 +39,4 @@
 .preview-controls svg { flex-shrink: 0; }
 .preview-controls { min-height: 23px; }
 .mobile-preview-link.text-button { display: none; }
+.item-art img { display: block; width: 76px; height: 60px; max-width: 80%; object-fit: contain; filter: drop-shadow(0 4px 4px #2a24442c); }

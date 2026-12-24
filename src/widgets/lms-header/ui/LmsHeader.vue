@@ -37,7 +37,7 @@ useEventListener('keydown', closeMenusOnEscape)
         <details ref="accountMenu" class="account-menu">
           <summary class="header-profile" aria-label="Меню профиля пользователя">
             <span class="profile-image" aria-hidden="true">
-              <SceneDecor v-if="state.portrait === 'character'" :outfit="outfit"/>
+
               <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
               <span v-else>АС</span>
             </span>

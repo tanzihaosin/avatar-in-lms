@@ -9,8 +9,9 @@ import { LmsHeader } from '../../../widgets/lms-header'
 import { ProfileNavigation } from '../../../widgets/profile-navigation'
 import { AvatarStage } from '../../../widgets/avatar-stage'
 import { Wardrobe } from '../../../widgets/wardrobe'
+import Learning from '../../../widgets/learning/ui/Learning.vue'
 
-const { state, level, update, purchase, equip } = useProgress()
+const { state, level, update, complete, purchase, equip } = useProgress()
 const wardrobe = ref('shop')
 const selectedSlot = ref('head')
 const preview = ref(null)
@@ -118,6 +119,10 @@ function closeModal() {
   dialog.value?.close()
 }
 
+function completeActivity(activity, courseModule, points) {
+  if (complete(activity, courseModule, points)) announce(`+${points} XP и +${points} кодкоинов`)
+}
+
 function buy(item) {
   if (!purchase(item.id)) return
   announce(`«${item.name}» куплено и экипировано`)
@@ -147,7 +152,7 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
         <aside class="profile-summary" aria-label="Профиль ученика">
           <div class="profile-portrait">
             <div class="profile-image" aria-hidden="true">
-              <SceneDecor v-if="state.portrait === 'character'" :outfit="outfit"/>
+
               <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
               <span v-else>АС</span>
             </div>
@@ -175,6 +180,8 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
               <Wardrobe :context="context"/>
             </div>
 
+            <Learning :completed="state.completed" @complete="completeActivity"/>
+
           </div>
         </div>
       </div>
@@ -186,17 +193,7 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
 
         <template v-if="modal.kind === 'avatar-picker'">
           <p class="avatar-picker-description">Выберите аватар для вашего профиля.</p>
-          <section v-for="group in variantGroups" :key="group.label"><h3>{{ group.label }}</h3>
-          <div class="avatar-picker-grid" :aria-label="group.label">
-            <button v-for="variant in group.keys" :key="variant" class="avatar-picker-option" type="button" :aria-label="`Выбрать аватар: ${chickVariants[variant].name}`" :aria-pressed="state.portrait === 'character' && state.variant === variant" @click="selectProfileAvatar(variant)">
-              <span class="avatar-picker-portrait" :style="{ backgroundColor: chickVariants[variant].backdrop }">
-                <Avatar :level="form" :outfit="outfit" :variant="variant" thumbnail/>
-              </span>
-              <span class="avatar-picker-name">{{ chickVariants[variant].name }}</span>
-              <span v-if="state.portrait === 'character' && state.variant === variant" class="avatar-picker-selected"><Icon name="check" :size="15"/> Выбран</span>
-            </button>
-          </div>
-          </section>
+          <div class="avatar-picker-grid"><button class="avatar-picker-option" type="button" @click="selectProfileAvatar('classic')"><span class="avatar-picker-portrait"><Avatar :level="form" :outfit="outfit" thumbnail/></span><span class="avatar-picker-name">Птенец</span></button></div>
           <button class="text-button avatar-picker-settings" type="button" @click="modal = { kind: 'settings', title: 'Настройки аватара' }">Настройки аватара</button>
         </template>
 

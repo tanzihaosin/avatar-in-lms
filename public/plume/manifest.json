@@ -1,0 +1,234 @@
+{
+  "viewBox": [
+    0,
+    0,
+    420,
+    420
+  ],
+  "order": [
+    "background",
+    "back",
+    "avatar",
+    "neck",
+    "head",
+    "frame"
+  ],
+  "slots": {
+    "head": [
+      "crown",
+      "cap"
+    ],
+    "neck": [
+      "bow",
+      "medal"
+    ],
+    "back": [
+      "cape"
+    ],
+    "frame": [
+      "ring"
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "anchors": {
+        "head": [
+          194,
+          156,
+          -15,
+          0.83
+        ],
+        "neck": [
+          223,
+          269,
+          -9,
+          0.72
+        ],
+        "back": [
+          208,
+          252,
+          -5,
+          0.74
+        ],
+        "frame": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "avatar": "avatars/1.svg",
+      "background": "backgrounds/1.svg",
+      "original": "full/1.svg",
+      "items": {
+        "crown": "items/1-crown.svg",
+        "cap": "items/1-cap.svg",
+        "bow": "items/1-bow.svg",
+        "medal": "items/1-medal.svg",
+        "cape": "items/1-cape.svg",
+        "ring": "items/1-ring.svg"
+      }
+    },
+    {
+      "level": 2,
+      "anchors": {
+        "head": [
+          188,
+          124,
+          -17,
+          0.88
+        ],
+        "neck": [
+          217,
+          248,
+          -13,
+          0.8
+        ],
+        "back": [
+          215,
+          235,
+          -6,
+          0.9
+        ],
+        "frame": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "avatar": "avatars/2.svg",
+      "background": "backgrounds/2.svg",
+      "original": "full/2.svg",
+      "items": {
+        "crown": "items/2-crown.svg",
+        "cap": "items/2-cap.svg",
+        "bow": "items/2-bow.svg",
+        "medal": "items/2-medal.svg",
+        "cape": "items/2-cape.svg",
+        "ring": "items/2-ring.svg"
+      }
+    },
+    {
+      "level": 3,
+      "anchors": {
+        "head": [
+          206,
+          114,
+          4,
+          0.93
+        ],
+        "neck": [
+          189,
+          221,
+          3,
+          0.65
+        ],
+        "back": [
+          201,
+          215,
+          0,
+          1.05
+        ],
+        "frame": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "avatar": "avatars/3.svg",
+      "background": "backgrounds/3.svg",
+      "original": "full/3.svg",
+      "items": {
+        "crown": "items/3-crown.svg",
+        "cap": "items/3-cap.svg",
+        "bow": "items/3-bow.svg",
+        "medal": "items/3-medal.svg",
+        "cape": "items/3-cape.svg",
+        "ring": "items/3-ring.svg"
+      }
+    },
+    {
+      "level": 4,
+      "anchors": {
+        "head": [
+          199,
+          82,
+          -16,
+          0.87
+        ],
+        "neck": [
+          240,
+          183,
+          -11,
+          0.86
+        ],
+        "back": [
+          217,
+          182,
+          -4,
+          1.07
+        ],
+        "frame": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "avatar": "avatars/4.svg",
+      "background": "backgrounds/4.svg",
+      "original": "full/4.svg",
+      "items": {
+        "crown": "items/4-crown.svg",
+        "cap": "items/4-cap.svg",
+        "bow": "items/4-bow.svg",
+        "medal": "items/4-medal.svg",
+        "cape": "items/4-cape.svg",
+        "ring": "items/4-ring.svg"
+      }
+    },
+    {
+      "level": 5,
+      "anchors": {
+        "head": [
+          201,
+          99,
+          9,
+          0.84
+        ],
+        "neck": [
+          195,
+          185,
+          7,
+          0.73
+        ],
+        "back": [
+          207,
+          179,
+          6,
+          0.99
+        ],
+        "frame": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "avatar": "avatars/5.svg",
+      "background": "backgrounds/5.svg",
+      "original": "full/5.svg",
+      "items": {
+        "crown": "items/5-crown.svg",
+        "cap": "items/5-cap.svg",
+        "bow": "items/5-bow.svg",
+        "medal": "items/5-medal.svg",
+        "cape": "items/5-cape.svg",
+        "ring": "items/5-ring.svg"
+      }
+    }
+  ]
+}

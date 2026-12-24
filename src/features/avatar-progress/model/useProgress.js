@@ -4,15 +4,15 @@ import { items } from '../../../entities/item'
 import { localProgressStorage } from '../api/localProgressStorage'
 
 const startingBalance = items.reduce((total, item) => total + (item.price ?? 0), 0)
-const newWardrobe = new Set(['sun-hat', 'sailor-collar', 'leaf-pin'])
 const freshState = () => ({
-  version: 4,
+  version: 5,
   xp: 0,
   balance: startingBalance,
   portrait: 'character',
   baseForm: false,
   variant: defaultChickVariant,
-  collection: ['ribbon'],
+  collection: [],
+  completed: [],
   outfit: {},
   history: [],
 })
@@ -24,29 +24,19 @@ export function useProgress(storage = localProgressStorage) {
     if (saved) {
       const { outfits, character, ...progress } = saved
       Object.assign(initial, progress)
-      if (!Object.hasOwn(chickVariants, initial.variant)) initial.variant = defaultChickVariant
-      if (saved.version !== 2 && saved.version !== 3 && saved.version !== 4) {
-        const previous = outfits?.[character] ?? outfits?.[defaultCharacter] ?? {}
-        initial.balance += startingBalance
-        initial.outfit = Object.fromEntries(items
-          .filter(item => initial.collection.includes(item.id) && Object.values(previous).includes(item.id))
-          .map(item => [item.slot, item.id]))
-      }
-      if (saved.version !== 3 && saved.version !== 4) {
-        const retired = new Set(initial.collection.filter(id => !items.some(item => item.id === id)))
+      if (!Array.isArray(initial.completed)) initial.completed = []
+      if (saved.version !== 5) {
+        const aliases = { 'classic-crown': 'crown', 'neck-medal': 'medal' }
+        const valid = new Set(items.map(item => item.id))
+        const retired = new Set(initial.collection.filter(id => !valid.has(aliases[id] ?? id)))
         const refunds = initial.history.filter(entry => entry.type === 'purchase' && retired.has(entry.id))
-        initial.balance -= refunds.reduce((total, entry) => total + entry.points, 0)
-        initial.history.unshift(...refunds.map(entry => ({
-          id: `refund-${entry.id}`, title: `Возврат · ${entry.title}`, type: 'refund', points: -entry.points, date: Date.now(),
-        })))
-        initial.collection = initial.collection.filter(id => !retired.has(id))
-        initial.outfit = Object.fromEntries(Object.entries(initial.outfit).filter(([, id]) => !retired.has(id)))
-      }
-      if (saved.version !== 4) {
-        initial.version = 4
-        if (saved.version === 2 || saved.version === 3) {
-          initial.balance += items.filter(item => newWardrobe.has(item.id)).reduce((total, item) => total + item.price, 0)
-        }
+        initial.balance -= refunds.reduce((sum, entry) => sum + entry.points, 0)
+        initial.history.unshift(...refunds.map(entry => ({ id: `refund-${entry.id}`, title: `Возврат · ${entry.title}`, type: 'refund', points: -entry.points, date: Date.now() })))
+        initial.collection = [...new Set(initial.collection.map(id => aliases[id] ?? id).filter(id => valid.has(id)))]
+        const previousOutfit = saved.outfit ?? outfits?.[character] ?? outfits?.[defaultCharacter] ?? {}
+        initial.outfit = Object.fromEntries(Object.entries(previousOutfit).map(([slot, id]) => [slot, aliases[id] ?? id]).filter(([slot, id]) => items.some(item => item.id === id && item.slot === slot)))
+        initial.variant = defaultChickVariant
+        initial.version = 5
         storage.save(initial)
       }
     }
@@ -67,6 +57,21 @@ export function useProgress(storage = localProgressStorage) {
     state.value = next
   }
 
+  function complete(activity, courseModule, points) {
+    if (state.value.completed.includes(activity.id)) return false
+    update(next => {
+      next.completed.push(activity.id)
+      next.xp += points
+      next.balance += points
+      next.history.unshift({ id: activity.id, title: activity.title, type: activity.type, points, date: Date.now() })
+      if (courseModule.activities.every(entry => next.completed.includes(entry.id))) {
+        next.xp += 80
+        next.balance += 80
+        next.history.unshift({ id: `module-${courseModule.id}`, title: `Бонус · ${courseModule.name}`, type: 'module', points: 80, date: Date.now() })
+      }
+    })
+    return true
+  }
   function purchase(id) {
     const item = items.find(entry => entry.id === id)
     if (item?.price == null || state.value.collection.includes(id) || state.value.balance < item.price) return false
@@ -89,5 +94,5 @@ export function useProgress(storage = localProgressStorage) {
     })
   }
 
-  return { state, level, update, purchase, equip }
+  return { state, level, update, complete, purchase, equip }
 }
