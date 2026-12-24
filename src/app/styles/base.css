@@ -20,8 +20,8 @@
   background: #fff;
   font-synthesis: none;
   --muted: #5f647c;
-  --accent: #4245ff;
-  --accent-dark: #3033cc;
+  --accent: #1367d9;
+  --accent-dark: #0e50aa;
   --line: #e8e8f2;
 }
 *, *::before, *::after { box-sizing: border-box; }

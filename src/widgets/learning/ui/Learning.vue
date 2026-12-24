@@ -52,7 +52,7 @@ h3 { color: #302a48; font-size: 16px; font-weight: 800; }
 .reward-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .reward-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .reward-card-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
-.reward-icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #e9e1ff; color: var(--accent); }
+.reward-icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #e8f1fd; color: var(--accent); }
 .reward-kicker { color: var(--muted); font-size: 11px; font-weight: 800; }
 h4 { margin: 0; color: #302a48; font-size: 14px; line-height: 1.3; }
 .reward-card p { margin: 0; color: #554f67; font-size: 13px; line-height: 1.5; }

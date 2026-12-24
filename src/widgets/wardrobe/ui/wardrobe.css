@@ -2,7 +2,7 @@
 .section-title { display: flex; gap: 11px; align-items: center; }
 .section-title h2 { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
 .section-title p { font-size: 12px; font-weight: 650; color: var(--muted); margin-top: 4px; }
-.heading-icon { width: 41px; height: 41px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: #f0eaff; color: #6e4bda; }
+.heading-icon { width: 41px; height: 41px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: #e8f1fd; color: var(--accent); }
 .heading-icon.mint { background: #e4f7ef; color: #238565; }
 .wardrobe-tabs { display: flex; background: #f4f3f9; padding: 4px; gap: 4px; border-radius: 11px; margin: 15px 0 13px; }
 .wardrobe-tabs button { flex: 1; border: 0; border-radius: 8px; background: transparent; padding: 7px 5px; font-size: 12px; font-weight: 800; color: var(--muted); min-height: 36px; line-height: 1.2; }
@@ -31,7 +31,7 @@
 .item-marker { position: absolute; top: 5px; right: 5px; border-radius: 50%; display: grid; place-items: center; width: 21px; height: 21px; background: #fff9; color: #625a77; }
 .item-marker.owned { color: #27846b; }
 .wardrobe-note { color: var(--muted); font-weight: 650; font-size: 11px; display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; }
-.wardrobe-note svg { color: #795cc6; }
+.wardrobe-note svg { color: var(--accent); }
 .preview-actions { margin-top: 12px; padding: 8px 10px; background: #f6f3ff; border: 1px solid #eee7fb; border-radius: 11px; }
 .preview-avatar { display: none; }
 .preview-title, .preview-controls { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; }
