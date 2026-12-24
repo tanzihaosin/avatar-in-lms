@@ -2,24 +2,29 @@
 import { computed } from 'vue'
 import original from '../model/01-original.json'
 import soft from '../model/02-soft.json'
+import avatarKit from '../model/avatarkit.json'
 const props = defineProps({ level: { type: Number, default: 1 }, outfit: { type: Object, default: () => ({}) }, kit: { type: String, default: 'plume' } })
 const stage = computed(() => Math.min(5, Math.max(1, Math.floor(props.level) || 1)))
 const path = (folder, name) => `${import.meta.env.BASE_URL}plume/${folder}/${name}.svg`
 const studioLayers = computed(() => {
   if (props.kit === 'plume') return []
-  const manifest = props.kit === 'soft' ? soft : original
+  const manifest = props.kit === 'avatarkit' ? avatarKit : props.kit === 'soft' ? soft : original
   const level = manifest.levels[stage.value - 1]
   const outfit = props.outfit
   const gear = ['head', 'face', 'chest', 'back', 'neck']
-  const baked = Object.keys(manifest.looks ?? {}).find(key => gear.every(slot => (outfit[slot] ?? null) === (manifest.looks[key][slot] ?? null)))
+  const looks = props.kit === 'avatarkit' ? { featured: level.featured, ...manifest.looks } : manifest.looks ?? {}
+  const baked = Object.keys(looks).find(key => gear.every(slot => (outfit[slot] ?? null) === (looks[key][slot] ?? null)))
+  const directory = props.kit === 'avatarkit' ? 'avatarkit' : `birdstudio/${props.kit === 'soft' ? '02-soft' : '01-original'}`
   return manifest.order.flatMap(slot => {
-    if (slot === 'avatar') return [baked ? level.looks[baked] : level.avatar]
+    if (slot === 'avatar') return [baked ? level.looks[baked] : level.avatar, ...(props.kit === 'avatarkit' && !baked && !outfit.head ? [level.tuft] : [])]
     if (baked && gear.includes(slot)) return []
-    const value = outfit[slot] ?? (slot === 'background' && props.kit === 'soft' ? 'peach' : null)
+    const defaultBackground = props.kit === 'soft' ? 'peach' : props.kit === 'avatarkit' ? 'sun' : null
+    const value = outfit[slot] ?? (slot === 'background' ? defaultBackground : null)
     if (!value || !manifest.slots[slot]?.includes(value)) return []
+    if (slot === 'background' && value === 'sun' && props.kit === 'avatarkit') return [level.studio]
     const table = slot === 'background' ? manifest.backgrounds : slot === 'frame' ? manifest.frames : level.items
     return table[value] ? [table[value]] : []
-  }).map(file => `${import.meta.env.BASE_URL}birdstudio/${props.kit === 'soft' ? '02-soft' : '01-original'}/${file}`)
+  }).map(file => `${import.meta.env.BASE_URL}${directory}/${file}`)
 })
 </script>
 <template>

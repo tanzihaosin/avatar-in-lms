@@ -58,8 +58,10 @@ const studioItems = [
   { id: 'gold', name: 'Золотая рамка', slot: 'frame', shade: 'gold', price: 3200 },
   { id: 'crystal', name: 'Кристальная рамка', slot: 'frame', shade: 'lilac', price: 3200, minStage: 4 },
 ]
+const studioBackground = { id: 'sun', name: 'Студия', slot: 'background', shade: 'gold', price: 0 }
 const peachBackground = { id: 'peach', name: 'Персиковая студия', slot: 'background', shade: 'peach', price: 0 }
 export function getCatalog(kit) {
   if (kit === 'plume') return { slots, items }
+  if (kit === 'avatarkit') return { slots: studioSlots, items: [...studioItems, studioBackground, peachBackground] }
   return { slots: studioSlots, items: kit === 'soft' ? [...studioItems, peachBackground] : studioItems }
 }

@@ -17,6 +17,7 @@ const designOptions = [
   { id: 'plume', name: 'Текущий' },
   { id: 'original', name: 'BirdStudio' },
   { id: 'soft', name: 'Мягкий свет' },
+  { id: 'avatarkit', name: 'AvatarKit' },
 ]
 const { items, slots } = getCatalog(kit)
 const { state, level, selectedStage, selectStage, update, purchase, equip, resetPurchases, refundablePurchases, refundAmount } = useProgress(kit)

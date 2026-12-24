@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+ <defs>
+ <radialGradient id="warm" cx=".23" cy=".72" r=".92"><stop stop-color="#ffbf98"/><stop offset=".55" stop-color="#e7a27b"/><stop offset="1" stop-color="#bb7759"/></radialGradient>
+ <radialGradient id="bounce"><stop stop-color="#ffd1ad" stop-opacity=".85"/><stop offset="1" stop-color="#fff5d5" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cast"><stop stop-color="#58240e" stop-opacity=".68"/><stop offset="1" stop-color="#823619" stop-opacity="0"/></radialGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f0ac86" stop-opacity="0"/><stop offset=".4" stop-color="#c16443" stop-opacity=".32"/><stop offset="1" stop-color="#8f442a" stop-opacity=".36"/></linearGradient>
+ <clipPath id="disc"><circle cx="210" cy="210" r="209"/></clipPath></defs>
+ <g clip-path="url(#disc)"><path d="M0 0H420V420H0Z" fill="url(#warm)"/><ellipse cx="92" cy="280" rx="196" ry="115" fill="url(#bounce)" opacity=".34"/><path d="M0 312H420V420H0Z" fill="url(#floor)"/><ellipse cx="283" cy="357" rx="134" ry="17" fill="url(#cast)"/></g></svg>

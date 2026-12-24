@@ -1,8 +1,8 @@
-﻿<script setup>
+<script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import { GamificationPage } from '../pages/gamification'
 
-const designs = ['plume', 'original', 'soft']
+const designs = ['plume', 'original', 'soft', 'avatarkit']
 function getDesign() {
   const requested = new URL(window.location.href).searchParams.get('design')
   return designs.includes(requested) ? requested : 'plume'

@@ -11,9 +11,9 @@ const freshState = kit => ({
   // DEMO ONLY: replace with verified LMS admission and ITISI results during integration.
   learningStatus: { module2: true, module3: true, module4: true, itisiSuccess: true },
   variant: defaultChickVariant,
-  collection: kit === 'soft' ? ['peach'] : [],
+  collection: kit === 'avatarkit' ? ['sun', 'glasses'] : kit === 'soft' ? ['peach'] : [],
 
-  outfit: kit === 'soft' ? { background: 'peach' } : {},
+  outfit: kit === 'avatarkit' ? { background: 'sun', face: 'glasses' } : kit === 'soft' ? { background: 'peach' } : {},
   history: [],
 })
 
