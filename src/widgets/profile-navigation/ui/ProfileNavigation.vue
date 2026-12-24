@@ -6,7 +6,7 @@ const profileTabs = [
   { id: 'qr', label: 'QR-код', href: 'https://edu.mipt.ru/member/profile/qr-code/' },
   { id: 'services', label: 'Сервисы', href: 'https://edu.mipt.ru/member/profile/services/' },
   { id: 'security', label: 'Безопасность', href: 'https://edu.mipt.ru/member/profile/bezopasnost/' },
-  { id: 'gamification', label: 'Геймификация' },
+  { id: 'gamification', label: 'Мой персонаж' },
 ]
 </script>
 

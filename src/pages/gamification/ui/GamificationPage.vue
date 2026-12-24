@@ -11,12 +11,11 @@ import { AvatarStage } from '../../../widgets/avatar-stage'
 import { Wardrobe } from '../../../widgets/wardrobe'
 import Learning from '../../../widgets/learning/ui/Learning.vue'
 
-const { state, level, update, complete, purchase, equip } = useProgress()
+const { state, level, selectedStage, selectStage, update, complete, purchase, equip, resetPurchases } = useProgress()
 const wardrobe = ref('shop')
 const selectedSlot = ref('head')
 const preview = ref(null)
 const fittingVersions = ref({})
-const demoLevel = ref(null)
 const avatarInteraction = ref(null)
 let interactionCount = 0
 const dialog = ref(null)
@@ -29,8 +28,8 @@ const { start: startNoticeTimer, stop: stopNoticeTimer } = useTimeoutFn(() => { 
 
 const character = defaultCharacter
 const outfit = computed(() => state.value.outfit)
-const form = computed(() => state.value.baseForm ? 1 : level.value)
-const stageLevel = computed(() => demoLevel.value ?? form.value)
+const form = selectedStage
+const stageLevel = selectedStage
 const stage = computed(() => levels[stageLevel.value - 1])
 const displayOutfit = computed(() => preview.value
   ? { ...outfit.value, [preview.value.slot]: preview.value.id }
@@ -69,10 +68,6 @@ function selectWardrobe(value) {
 function selectSlot(value) {
   selectedSlot.value = value
   preview.value = null
-}
-
-function selectDemoLevel(value) {
-  demoLevel.value = value
 }
 
 function selectChickVariant(variant) {
@@ -120,9 +115,14 @@ function closeModal() {
 }
 
 function completeActivity(activity, courseModule, points) {
-  if (complete(activity, courseModule, points)) announce(`+${points} XP и +${points} кодкоинов`)
+  if (complete(activity, courseModule, points)) announce(`Получено ${coins(points)}`)
 }
 
+function resetAvatarPurchases() {
+  const refunded = resetPurchases()
+  preview.value = null
+  announce(refunded ? `Покупки сброшены. Возвращено ${coins(refunded)}` : 'Покупок для возврата нет')
+}
 function buy(item) {
   if (!purchase(item.id)) return
   announce(`«${item.name}» куплено и экипировано`)
@@ -136,7 +136,7 @@ function toggleWear(item) {
 }
 
 
-const context = { state, outfit, form, profileName, stageLevel, character, displayOutfit, fittingVersions, demoLevel, avatarInteraction, isPreviewing, greetAvatar, selectDemoLevel, levels, stage, chickVariants, selectChickVariant, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, shortage, money, coins, toggleWear, buy, showFitting }
+const context = { resetAvatarPurchases, state, outfit, form, profileName, stageLevel, character, displayOutfit, fittingVersions, avatarInteraction, isPreviewing, greetAvatar, selectStage, unlockedLevel: level, levels, stage, chickVariants, selectChickVariant, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, shortage, money, coins, toggleWear, buy, showFitting }
 </script>
 
 <template>
@@ -167,7 +167,7 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
           <div class="gamification" aria-labelledby="gamification-title">
             <div class="intro mb-5 flex items-start justify-between gap-3">
               <div>
-                <h1 id="gamification-title">Геймификация</h1>
+                <h1 id="gamification-title">Мой персонаж</h1>
                 <p>Развивайте аватара и покупайте вещи за кодкоины.</p>
               </div>
               <button class="balance" type="button" aria-label="Баланс и история кодкоинов" @click="showModal({ kind: 'history', title: 'История кодкоинов' })">
@@ -209,10 +209,6 @@ const context = { state, outfit, form, profileName, stageLevel, character, displ
           <fieldset><legend>Изображение в меню</legend>
             <label><input type="radio" name="portrait" :checked="state.portrait === 'character'" @change="update(next => { next.portrait = 'character' })"> Игровой персонаж</label>
             <label><input type="radio" name="portrait" :checked="state.portrait === 'initials'" @change="update(next => { next.portrait = 'initials' })"> Инициалы профиля</label>
-          </fieldset>
-          <fieldset><legend>Облик на сцене</legend>
-            <label><input type="radio" name="form" :checked="!state.baseForm" @change="demoLevel = null; update(next => { next.baseForm = false })"> Текущий уровень</label>
-            <label><input type="radio" name="form" :checked="state.baseForm" @change="demoLevel = null; update(next => { next.baseForm = true })"> Базовый облик</label>
           </fieldset>
         </template>
 

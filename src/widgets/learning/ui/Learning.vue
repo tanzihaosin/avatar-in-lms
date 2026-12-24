@@ -42,7 +42,7 @@ function checkAnswer() {
   if (answer.value !== question.value.correct) { feedback.value = 'Пока неверно. Попробуйте ещё раз.'; return }
   const alreadyCompleted = props.completed.includes(active.value.id)
   finish()
-  feedback.value = alreadyCompleted ? 'Задание уже зачтено.' : 'Верно! Награда начислена.'
+  feedback.value = alreadyCompleted ? 'Задание уже зачтено.' : 'Отличная работа! Кодкоины уже на вашем балансе.'
 }
 function checkVideo(event) {
   const video = event.currentTarget
@@ -56,9 +56,10 @@ function checkVideo(event) {
 <template>
   <section id="learning" class="learning" aria-labelledby="learning-title">
     <div class="learning-heading">
-      <div class="section-title"><span class="heading-icon mint"><Icon name="book" :size="20"/></span><div><h2 id="learning-title">Заработать кодкоины</h2><p>Выполняйте задания демо-курса «Введение в программирование».</p></div></div>
+      <div class="section-title"><span class="heading-icon mint"><Icon name="coin" :size="22"/></span><div><h2 id="learning-title">Учитесь и получайте кодкоины</h2><p>Смотрите уроки, проверяйте знания и собирайте награды для своего персонажа.</p></div></div>
       <label class="module-select"><span class="sr-only">Модуль курса</span><select v-model.number="selected"><option v-for="entry in modules" :key="entry.id" :value="entry.id">{{ entry.name }}</option></select></label>
     </div>
+    <div class="learning-progress"><div><strong>{{ module.name }}</strong><span>{{ completedInModule === module.activities.length ? 'Все задания выполнены' : 'Выполнено заданий: ' + completedInModule + ' из ' + module.activities.length }}</span></div><span class="progress-count">{{ completedInModule }} / {{ module.activities.length }}</span><div class="progress-track" role="progressbar" :aria-valuenow="completedInModule" :aria-valuemax="module.activities.length" aria-valuemin="0" aria-label="Выполнение заданий модуля"><span :style="{ width: `${completedInModule / module.activities.length * 100}%` }"></span></div></div>
     <div class="activity-grid">
       <article v-for="activity in module.activities" :key="activity.id" class="activity-card">
         <div class="activity-type"><span class="activity-icon"><Icon :name="types[activity.type].icon" :size="17"/></span>{{ types[activity.type].name }}</div>
@@ -66,12 +67,12 @@ function checkVideo(event) {
         <div class="activity-footer"><span class="reward"><Icon name="coin" :size="17"/> +{{ types[activity.type].points }}</span><button type="button" class="text-button" @click="openActivity(activity)">{{ completed.includes(activity.id) ? 'Зачтено' : types[activity.type].button }} <Icon :name="completed.includes(activity.id) ? 'check' : 'arrow'" :size="15"/></button></div>
       </article>
     </div>
-    <div class="module-bonus"><Icon name="gift" :size="17"/><span>Бонус за модуль <strong>+80 XP и +80 кодкоинов</strong></span><span class="module-counter">{{ completedInModule }} / {{ module.activities.length }}</span></div>
+    <div class="module-bonus"><span class="bonus-icon"><Icon name="gift" :size="20"/></span><span><strong>{{ completedInModule === module.activities.length ? 'Бонус получен!' : 'Ещё больше наград' }}</strong><small>{{ completedInModule === module.activities.length ? 'Вы выполнили все задания модуля.' : 'Выполните все задания модуля и получите дополнительные кодкоины.' }}</small></span><span class="bonus-amount"><Icon name="coin" :size="18"/> +80</span></div>
     <dialog ref="dialog" class="modal" aria-labelledby="activity-dialog-title" @close="active = null" @click.self="dialog.close()">
       <div v-if="active" class="modal-content">
         <div class="modal-top"><h2 id="activity-dialog-title">{{ active.title }}</h2><button type="button" class="icon-button" aria-label="Закрыть окно" @click="dialog.close()"><Icon name="close"/></button></div>
         <template v-if="active.type === 'video'">
-          <p>{{ completed.includes(active.id) ? 'Просмотр зачтён.' : 'Посмотрите 90% ролика, чтобы получить 20 XP и 20 кодкоинов.' }}</p>
+          <p>{{ completed.includes(active.id) ? 'Просмотр зачтён.' : 'Посмотрите не менее 90% урока и получите 20 кодкоинов.' }}</p>
           <video :src="lessonPath(active.id)" controls playsinline preload="metadata" @timeupdate="checkVideo" @ended="checkVideo"/>
         </template>
         <form v-else @submit.prevent="checkAnswer">
@@ -89,6 +90,12 @@ function checkVideo(event) {
 .learning { margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 3px 12px #22214d06; }
 .learning-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .module-select select { max-width: 100%; padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #faf9fd; color: inherit; font-size: 12px; font-weight: 700; }
+.learning-progress { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 20px; padding: 13px 15px; border: 1px solid #ede8f8; border-radius: 12px; background: #faf9fd; }
+.learning-progress > div:first-child { display: grid; gap: 3px; font-size: 13px; }
+.learning-progress > div:first-child span { color: var(--muted); font-size: 11px; }
+.progress-count { color: var(--accent); font-size: 12px; font-weight: 800; }
+.progress-track { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 99px; background: #e9e5f3; }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .25s; }
 .activity-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .activity-card { display: flex; flex-direction: column; min-height: 145px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; }
 .activity-type { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 800; }
@@ -98,9 +105,13 @@ function checkVideo(event) {
 .activity-footer button { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; }
 .reward { display: inline-flex; align-items: center; gap: 4px; color: #926111; font-size: 12px; font-weight: 800; }
 .module-bonus { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 11px 13px; border-radius: 10px; background: #f5f1ff; color: #59457e; font-size: 12px; }
-.module-counter { margin-left: auto; white-space: nowrap; font-weight: 800; }
+.bonus-icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #e8dfff; color: var(--accent); }
+.module-bonus > span:nth-child(2) { display: grid; gap: 2px; }
+.module-bonus small { color: #716486; font-size: 11px; line-height: 1.4; }
+.bonus-amount { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: #926111; font-weight: 800; white-space: nowrap; }
 video { display: block; width: 100%; margin-top: 15px; border-radius: 10px; }
 .activity-feedback { margin: 10px 0; }
 @media (max-width: 900px) { .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .learning-heading { align-items: stretch; flex-direction: column; } .module-select select { width: 100%; } .activity-grid { gap: 8px; } .activity-card { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .progress-track span { transition: none; } }
 </style>
