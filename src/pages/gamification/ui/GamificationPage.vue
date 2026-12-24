@@ -2,7 +2,7 @@
 import { computed, nextTick, ref } from 'vue'
 import { useTimeoutFn } from '@vueuse/core'
 import { Avatar, ProfilePortrait, defaultCharacter, levels, chickVariants, variantGroups } from '../../../entities/avatar'
-import { items, slots, getItemAvailability } from '../../../entities/item'
+import { getCatalog, getItemAvailability } from '../../../entities/item'
 import { useProgress } from '../../../features/avatar-progress'
 import { Icon } from '../../../shared/ui/icon'
 import { LmsHeader } from '../../../widgets/lms-header'
@@ -11,7 +11,15 @@ import { AvatarStage } from '../../../widgets/avatar-stage'
 import { Wardrobe } from '../../../widgets/wardrobe'
 import Learning from '../../../widgets/learning/ui/Learning.vue'
 
-const { state, level, selectedStage, selectStage, update, purchase, equip, resetPurchases, refundablePurchases, refundAmount } = useProgress()
+const { kit } = defineProps({ kit: { type: String, default: 'plume' } })
+const emit = defineEmits(['switch-kit'])
+const designOptions = [
+  { id: 'plume', name: 'Текущий' },
+  { id: 'original', name: 'BirdStudio' },
+  { id: 'soft', name: 'Мягкий свет' },
+]
+const { items, slots } = getCatalog(kit)
+const { state, level, selectedStage, selectStage, update, purchase, equip, resetPurchases, refundablePurchases, refundAmount } = useProgress(kit)
 const wardrobe = ref('shop')
 const selectedSlot = ref('head')
 const preview = ref(null)
@@ -144,7 +152,7 @@ function toggleWear(item) {
 }
 
 
-const context = { resetAvatarPurchases, refundablePurchases, refundAmount, state, outfit, form, profileName, stageLevel, character, displayOutfit, fittingVersions, avatarInteraction, isPreviewing, greetAvatar, selectStage, unlockedLevel: level, levels, stage, chickVariants, selectChickVariant, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, itemAvailability, money, coins, toggleWear, buy, showFitting }
+const context = { kit, resetAvatarPurchases, refundablePurchases, refundAmount, state, outfit, form, profileName, stageLevel, character, displayOutfit, fittingVersions, avatarInteraction, isPreviewing, greetAvatar, selectStage, unlockedLevel: level, levels, stage, chickVariants, selectChickVariant, wardrobe, selectWardrobe, selectedSlot, selectSlot, slots, merchandise, activeSlot, preview, owns, isWorn, itemAvailability, money, coins, toggleWear, buy, showFitting }
 </script>
 
 <template>
@@ -161,13 +169,17 @@ const context = { resetAvatarPurchases, refundablePurchases, refundAmount, state
           <div class="profile-portrait">
             <div class="profile-image" aria-hidden="true">
 
-              <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
+              <Avatar v-if="state.portrait === 'character'" :kit="kit" :level="form" :outfit="outfit" :variant="state.variant"/>
               <ProfilePortrait v-else-if="state.portrait === 'preset'" :index="state.portraitIndex"/><span v-else>АС</span>
             </div>
             <button class="portrait-edit" type="button" aria-label="Выбрать аватар" @click="showAvatarSettings"><Icon name="pen" :size="19"/></button>
           </div>
           <strong>{{ profileName }}</strong>
           <p>Ученик</p>
+          <nav class="design-switch" aria-label="Вариант страницы персонажа">
+            <span>Вариант дизайна</span>
+            <a v-for="option in designOptions" :key="option.id" :href="option.id === 'plume' ? '?' : `?design=${option.id}`" :aria-current="kit === option.id ? 'page' : undefined" @click.prevent="emit('switch-kit', option.id)">{{ option.name }}</a>
+          </nav>
         </aside>
 
         <div class="profile-body">
@@ -203,7 +215,7 @@ const context = { resetAvatarPurchases, refundablePurchases, refundAmount, state
           <p class="avatar-picker-description">Выберите изображение для профиля.</p>
           <div class="avatar-picker-grid" role="radiogroup" aria-label="Изображения профиля">
             <button v-for="index in 9" :key="index" class="avatar-picker-option" type="button" role="radio" :tabindex="draftPortrait === index - 1 ? 0 : -1" :aria-label="index === 6 ? 'Игровой персонаж' : `Аватар ${index}`" :aria-checked="draftPortrait === index - 1" @click="draftPortrait = index - 1" @keydown="movePortrait($event, index - 1)">
-              <span class="avatar-picker-portrait"><Avatar v-if="index === 6" :level="form" :outfit="outfit" thumbnail/><ProfilePortrait v-else :index="index - 1"/></span>
+              <span class="avatar-picker-portrait"><Avatar v-if="index === 6" :kit="kit" :level="form" :outfit="outfit" thumbnail/><ProfilePortrait v-else :index="index - 1"/></span>
               <span v-if="draftPortrait === index - 1" class="avatar-picker-check"><Icon name="check" :size="15"/></span>
             </button>
           </div>

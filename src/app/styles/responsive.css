@@ -142,3 +142,9 @@ input[type='radio'] { accent-color: var(--accent); }
   .profile-tabs { scrollbar-width: none; overflow-y: hidden; mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); padding-right: 20px; }
   .profile-tabs::-webkit-scrollbar { display: none; }
 }
+.design-switch { display: grid; gap: 6px; margin: 20px auto 0; text-align: left; }
+.design-switch > span { color: var(--muted); font-size: 12px; font-weight: 750; }
+.design-switch a { display: flex; align-items: center; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; color: #514965; background: #fff; font-size: 12px; font-weight: 750; text-decoration: none; }
+.design-switch a:hover { border-color: #a993ed; }
+.design-switch a[aria-current='page'] { border-color: #a993ed; color: var(--accent-dark); background: #eee7ff; }
+@media (max-width: 800px) { .design-switch { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; margin-top: 12px; } .design-switch > span { grid-column: 1 / -1; } .design-switch a { justify-content: center; min-height: 42px; padding: 6px; text-align: center; } }

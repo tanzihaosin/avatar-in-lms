@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { onClickOutside, useEventListener } from '@vueuse/core'
 import { Avatar, ProfilePortrait } from '../../../entities/avatar'
 const { context } = defineProps({ context: { type: Object, required: true } })
-const { state, outfit, form, profileName } = context
+const { kit, state, outfit, form, profileName } = context
 const accountMenu = ref(null)
 const mobileMenu = ref(null)
 onClickOutside(accountMenu, () => { if (accountMenu.value) accountMenu.value.open = false })
@@ -38,7 +38,7 @@ useEventListener('keydown', closeMenusOnEscape)
           <summary class="header-profile" aria-label="Меню профиля пользователя">
             <span class="profile-image" aria-hidden="true">
 
-              <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
+              <Avatar v-if="state.portrait === 'character'" :kit="kit" :level="form" :outfit="outfit" :variant="state.variant"/>
               <ProfilePortrait v-else-if="state.portrait === 'preset'" :index="state.portraitIndex"/><span v-else>АС</span>
             </span>
             <span>{{ profileName }}</span>

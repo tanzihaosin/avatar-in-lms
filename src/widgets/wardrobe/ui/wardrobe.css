@@ -47,3 +47,4 @@
 .preview-locked { display: grid; gap: 5px; font-size: 12px; line-height: 1.35; }
 .preview-locked .primary { justify-self: start; }
 .preview-controls { align-items: flex-start; }
+.item-art .item-studio-preview { width: 76px; height: 76px; }

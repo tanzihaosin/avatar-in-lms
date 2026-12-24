@@ -1,9 +1,9 @@
 import { computed, ref } from 'vue'
 import { defaultChickVariant } from '../../../entities/avatar'
-import { items, getItemAvailability } from '../../../entities/item'
+import { getCatalog, getItemAvailability } from '../../../entities/item'
 
 const startingBalance = 10000
-const freshState = () => ({
+const freshState = kit => ({
   balance: startingBalance,
   portrait: 'character',
   portraitIndex: 5,
@@ -11,14 +11,15 @@ const freshState = () => ({
   // DEMO ONLY: replace with verified LMS admission and ITISI results during integration.
   learningStatus: { module2: true, module3: true, module4: true, itisiSuccess: true },
   variant: defaultChickVariant,
-  collection: [],
+  collection: kit === 'soft' ? ['peach'] : [],
 
-  outfit: {},
+  outfit: kit === 'soft' ? { background: 'peach' } : {},
   history: [],
 })
 
-export function useProgress() {
-  const state = ref(freshState())
+export function useProgress(kit = 'plume') {
+  const { items } = getCatalog(kit)
+  const state = ref(freshState(kit))
   // These fields are reserved for LMS admission statuses; activity rewards do not grant access.
   const level = computed(() => {
     const status = state.value.learningStatus ?? {}

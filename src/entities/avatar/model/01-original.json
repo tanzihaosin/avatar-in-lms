@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    420,
+    420
+  ],
+  "order": [
+    "background",
+    "avatar",
+    "back",
+    "chest",
+    "neck",
+    "face",
+    "head",
+    "frame"
+  ],
+  "slots": {
+    "back": [
+      "cape",
+      "guitar"
+    ],
+    "head": [
+      "crown",
+      "cap"
+    ],
+    "face": [
+      "glasses",
+      "monocle"
+    ],
+    "neck": [
+      "scarf",
+      "bow"
+    ],
+    "chest": [
+      "medal",
+      "star"
+    ],
+    "background": [
+      "space",
+      "lab",
+      "forest",
+      "pixel"
+    ],
+    "frame": [
+      "metal",
+      "gold",
+      "crystal"
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "avatar": "avatars/1.svg",
+      "items": {
+        "cape": "items/1-cape.svg",
+        "guitar": "items/1-guitar.svg",
+        "crown": "items/1-crown.svg",
+        "cap": "items/1-cap.svg",
+        "glasses": "items/1-glasses.svg",
+        "monocle": "items/1-monocle.svg",
+        "scarf": "items/1-scarf.svg",
+        "bow": "items/1-bow.svg",
+        "medal": "items/1-medal.svg",
+        "star": "items/1-star.svg"
+      }
+    },
+    {
+      "level": 2,
+      "avatar": "avatars/2.svg",
+      "items": {
+        "cape": "items/2-cape.svg",
+        "guitar": "items/2-guitar.svg",
+        "crown": "items/2-crown.svg",
+        "cap": "items/2-cap.svg",
+        "glasses": "items/2-glasses.svg",
+        "monocle": "items/2-monocle.svg",
+        "scarf": "items/2-scarf.svg",
+        "bow": "items/2-bow.svg",
+        "medal": "items/2-medal.svg",
+        "star": "items/2-star.svg"
+      }
+    },
+    {
+      "level": 3,
+      "avatar": "avatars/3.svg",
+      "items": {
+        "cape": "items/3-cape.svg",
+        "guitar": "items/3-guitar.svg",
+        "crown": "items/3-crown.svg",
+        "cap": "items/3-cap.svg",
+        "glasses": "items/3-glasses.svg",
+        "monocle": "items/3-monocle.svg",
+        "scarf": "items/3-scarf.svg",
+        "bow": "items/3-bow.svg",
+        "medal": "items/3-medal.svg",
+        "star": "items/3-star.svg"
+      }
+    },
+    {
+      "level": 4,
+      "avatar": "avatars/4.svg",
+      "items": {
+        "cape": "items/4-cape.svg",
+        "guitar": "items/4-guitar.svg",
+        "crown": "items/4-crown.svg",
+        "cap": "items/4-cap.svg",
+        "glasses": "items/4-glasses.svg",
+        "monocle": "items/4-monocle.svg",
+        "scarf": "items/4-scarf.svg",
+        "bow": "items/4-bow.svg",
+        "medal": "items/4-medal.svg",
+        "star": "items/4-star.svg"
+      }
+    },
+    {
+      "level": 5,
+      "avatar": "avatars/5.svg",
+      "items": {
+        "cape": "items/5-cape.svg",
+        "guitar": "items/5-guitar.svg",
+        "crown": "items/5-crown.svg",
+        "cap": "items/5-cap.svg",
+        "glasses": "items/5-glasses.svg",
+        "monocle": "items/5-monocle.svg",
+        "scarf": "items/5-scarf.svg",
+        "bow": "items/5-bow.svg",
+        "medal": "items/5-medal.svg",
+        "star": "items/5-star.svg"
+      }
+    }
+  ],
+  "backgrounds": {
+    "space": "backgrounds/space.svg",
+    "lab": "backgrounds/lab.svg",
+    "forest": "backgrounds/forest.svg",
+    "pixel": "backgrounds/pixel.svg"
+  },
+  "frames": {
+    "metal": "frames/metal.svg",
+    "gold": "frames/gold.svg",
+    "crystal": "frames/crystal.svg"
+  }
+}
