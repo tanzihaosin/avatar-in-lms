@@ -8,7 +8,8 @@ const freshState = () => ({
   portrait: 'character',
   portraitIndex: 5,
   selectedStage: 1,
-  learningStatus: null,
+  // DEMO ONLY: replace with verified LMS admission and ITISI results during integration.
+  learningStatus: { module2: true, module3: true, module4: true, itisiSuccess: true },
   variant: defaultChickVariant,
   collection: [],
 

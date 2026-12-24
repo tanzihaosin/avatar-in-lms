@@ -189,3 +189,4 @@
 .growth-requirements summary::-webkit-details-marker { display: none; }
 .growth-chevron { flex: none; transform: rotate(90deg); transition: transform .2s; }
 .growth-requirements[open] .growth-chevron { transform: rotate(-90deg); }
+.growth-demo-notice { margin-top: 6px; color: #665487; font-size: 12px; line-height: 1.4; }

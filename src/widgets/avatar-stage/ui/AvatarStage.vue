@@ -19,7 +19,7 @@ function confirmReset() {
       <div v-if="isPreviewing" class="stage-preview"><Icon name="eye" :size="15"/> Примерка</div>
     </div>
     <div class="growth-choice">
-      <h2>Ваш персонаж растёт вместе с вами</h2>
+      <h2>Ваш персонаж растёт вместе с вами</h2><p class="growth-demo-notice">Демонстрация: все облики и вещи по модулям открыты.</p>
       <p class="growth-hint">Проходите модули и промежуточные аттестации, открывайте новые облики и получайте кодкоины за задания.</p>
       <div class="growth-choices" role="radiogroup" aria-label="Выберите облик персонажа">
         <div v-for="(entry, index) in levels" :key="entry.name" class="growth-option">
