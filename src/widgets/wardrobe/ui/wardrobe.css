@@ -10,13 +10,13 @@
 .wardrobe-tabs span { display: inline-grid; place-items: center; min-width: 18px; height: 17px; margin-left: 3px; border-radius: 9px; background: #e9e4f6; color: #655486; font-size: 10px; }
 .slot-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .slot-picker button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; min-height: 34px; color: #514965; background: #faf9fd; border: 1px solid #e9e4f3; border-radius: 9px; font-size: 12px; line-height: 1.2; font-weight: 750; }
-.slot-picker button:hover { border-color: #a993ed; }
-.slot-picker button[aria-pressed='true'] { color: var(--accent-dark); background: #eee7ff; border-color: #a993ed; }
+.slot-picker button:hover { border-color: var(--accent); }
+.slot-picker button[aria-pressed='true'] { color: var(--accent); background: #eeeeff; border-color: var(--accent); }
 .slot-picker .slot-equipped { color: #267d66; }
 .wardrobe-empty { color: var(--muted); padding: 12px; font-size: 13px; border: 1px dashed var(--line); border-radius: 10px; }
 .item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-content: start; }
 .item-card { min-width: 0; text-align: left; display: grid; grid-template-rows: auto 1fr auto; gap: 4px; padding: 6px 6px 8px; border: 1px solid #eae7f5; background: #fff; border-radius: 13px; position: relative; transition: border-color .15s ease, box-shadow .15s ease; }
-.item-card:hover, .item-card[aria-pressed='true'] { border-color: #a993ed; box-shadow: 0 0 0 1px #a993ed; }
+.item-card:hover, .item-card[aria-pressed='true'] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .item-art { min-width: 0; height: 69px; display: grid; place-items: center; position: relative; border-radius: 9px; overflow: hidden; }
 .item-art svg:not(.item-marker svg) { width: 63px; height: 63px; filter: drop-shadow(0 4px 4px #2a24442c); }
 .item-art.blue { background: linear-gradient(125deg,#edf1ff,#e2e9ff); }

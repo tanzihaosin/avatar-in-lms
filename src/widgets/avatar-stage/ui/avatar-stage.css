@@ -176,7 +176,7 @@
 .growth-option button[aria-checked='true'] { border-color: var(--accent); background: #f3eeff; }
 .growth-option button[aria-disabled='true'] .avatar-svg { opacity: .55; filter: grayscale(.45); }
 .growth-hint, .growth-description, .growth-next { font-size: 13px; }
-.growth-next a { display: inline-flex; min-height: 36px; align-items: center; color: var(--accent-dark); font-weight: 800; }
+.growth-next a { display: inline-flex; min-height: 36px; align-items: center; color: var(--accent); font-weight: 800; }
 .growth-next p { margin-top: 3px; }
 .reset-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .reset-actions button { min-height: 44px; }

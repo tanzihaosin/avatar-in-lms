@@ -34,7 +34,7 @@ const attendance = ref('online')
 .learning { margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 3px 12px #22214d06; }
 .learning-next { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; padding: 16px; border-radius: 12px; background: #f5f1ff; color: #36304e; font-size: 14px; }
 .learning-next p { margin-top: 4px; color: #5e5570; font-size: 13px; line-height: 1.5; }
-.learning-next a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; color: var(--accent-dark); font-size: 13px; font-weight: 800; }
+.learning-next a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; color: var(--accent); font-size: 13px; font-weight: 800; }
 .reward-details { margin-top: 12px; }
 .reward-details summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; color: var(--accent-dark); font-size: 13px; font-weight: 800; list-style: none; cursor: pointer; }
 .reward-details summary::-webkit-details-marker { display: none; }
