@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { onClickOutside, useEventListener } from '@vueuse/core'
-import { Avatar, SceneDecor } from '../../../entities/avatar'
+import { Avatar, ProfilePortrait } from '../../../entities/avatar'
 const { context } = defineProps({ context: { type: Object, required: true } })
 const { state, outfit, form, profileName } = context
 const accountMenu = ref(null)
@@ -39,7 +39,7 @@ useEventListener('keydown', closeMenusOnEscape)
             <span class="profile-image" aria-hidden="true">
 
               <Avatar v-if="state.portrait === 'character'" :level="form" :outfit="outfit" :variant="state.variant"/>
-              <span v-else>АС</span>
+              <ProfilePortrait v-else-if="state.portrait === 'preset'" :index="state.portraitIndex"/><span v-else>АС</span>
             </span>
             <span>{{ profileName }}</span>
           </summary>

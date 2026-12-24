@@ -1,1 +1,1 @@
-export { items, slots } from './model/catalog'
+export { items, slots, getItemAvailability } from './model/catalog'

@@ -40,3 +40,10 @@
 .preview-controls { min-height: 23px; }
 .mobile-preview-link.text-button { display: none; }
 .item-art img { display: block; width: 76px; height: 60px; max-width: 80%; object-fit: contain; filter: drop-shadow(0 4px 4px #2a24442c); }
+.section-title p, .wardrobe-note, .item-price { font-size: 13px; }
+.slot-picker button { min-height: 44px; }
+.item-requirements { display: grid; gap: 3px; margin: 2px 3px 0; color: #594b70; font-size: 12px; line-height: 1.35; font-weight: 650; }
+.item-marker.locked { background: #fff; color: #665378; }
+.preview-locked { display: grid; gap: 5px; font-size: 12px; line-height: 1.35; }
+.preview-locked .primary { justify-self: start; }
+.preview-controls { align-items: flex-start; }

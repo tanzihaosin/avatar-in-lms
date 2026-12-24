@@ -1,16 +1,17 @@
 import { computed, ref } from 'vue'
 import { defaultChickVariant } from '../../../entities/avatar'
-import { items } from '../../../entities/item'
+import { items, getItemAvailability } from '../../../entities/item'
 
 const startingBalance = 10000
 const freshState = () => ({
   balance: startingBalance,
   portrait: 'character',
+  portraitIndex: 5,
   selectedStage: 1,
-  learningStatus: { module2: false, module3: false, module4: false, itisiSuccess: false },
+  learningStatus: null,
   variant: defaultChickVariant,
   collection: [],
-  completed: [],
+
   outfit: {},
   history: [],
 })
@@ -43,22 +44,9 @@ export function useProgress() {
     return true
   }
 
-  function complete(activity, courseModule, points) {
-    if (state.value.completed.includes(activity.id)) return false
-    update(next => {
-      next.completed.push(activity.id)
-      next.balance += points
-      next.history.unshift({ id: activity.id, title: activity.title, type: activity.type, points, date: Date.now() })
-      if (courseModule.activities.every(entry => next.completed.includes(entry.id))) {
-        next.balance += 80
-        next.history.unshift({ id: `module-${courseModule.id}`, title: `Бонус · ${courseModule.name}`, type: 'module', points: 80, date: Date.now() })
-      }
-    })
-    return true
-  }
   function purchase(id) {
     const item = items.find(entry => entry.id === id)
-    if (item?.price == null || state.value.collection.includes(id) || state.value.balance < item.price) return false
+    if (item?.price == null || state.value.collection.includes(id) || !getItemAvailability(item, level.value, state.value.balance).available) return false
 
     update(next => {
       next.balance -= item.price
@@ -69,13 +57,18 @@ export function useProgress() {
     return true
   }
 
-  function resetPurchases() {
+  const refundablePurchases = computed(() => {
     const aliases = { 'classic-crown': 'crown', 'neck-medal': 'medal' }
-    const purchases = state.value.collection.flatMap(id => {
+    return state.value.collection.flatMap(id => {
       const entry = state.value.history.find(record =>
         record.type === 'purchase' && (aliases[record.id] ?? record.id) === id && record.points < 0)
       return entry ? [{ id, entry }] : []
     })
+  })
+  const refundAmount = computed(() => refundablePurchases.value.reduce((sum, { entry }) => sum - entry.points, 0))
+
+  function resetPurchases() {
+    const purchases = refundablePurchases.value
     if (!purchases.length) return 0
     const refunded = purchases.reduce((sum, { entry }) => sum - entry.points, 0)
     update(next => {
@@ -98,5 +91,5 @@ export function useProgress() {
     })
   }
 
-  return { state, level, selectedStage, selectStage, update, complete, purchase, equip, resetPurchases }
+  return { state, level, selectedStage, selectStage, update, purchase, equip, resetPurchases, refundablePurchases, refundAmount }
 }
